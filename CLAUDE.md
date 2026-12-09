@@ -32,7 +32,7 @@ A static site for finding the animated GIFs used in the AIFFEL LangGraph study n
 ## Adding a GIF (summary)
 1. Follow the scene checklist in `tools/gifgen/CLAUDE.md` (`scenes.js` + `build.py` + `durations.json`).
 2. Run `python tools/gifgen/build.py <scene-id>`. The result goes to `gifs/<file>.gif`.
-3. Add an entry to `gifs.js`.
+3. Add an entry to `gifs.js`, then run `node tools/check_gifs.mjs <query...>` to validate it and preview the search ranking.
 4. Open a few of the rendered frames in `tools/gifgen/_frames/` and check them for overflow, overlap, broken glyphs and a missing logo.
 
 ## Notes

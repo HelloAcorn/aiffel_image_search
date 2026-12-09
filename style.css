@@ -41,8 +41,15 @@ main {
 .card .body { padding: 10px 12px 12px; }
 .card h2 { font-size: 16px; margin: 0 0 4px; }
 .card p { font-size: 13px; margin: 0 0 8px; color: #5c4838; line-height: 1.45; }
-.tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.tag { font-size: 12px; padding: 1px 6px; border: 1px solid #c9b48f; border-radius: 3px; background: #f6ecd6; }
-.tag.hit { background: #f7d98b; border-color: #c9772f; }
-.meta { display: flex; justify-content: space-between; font-size: 12px; color: #9a8570; margin-top: 8px; }
+.node {
+  display: inline-block;
+  font-size: 12px;
+  padding: 1px 6px;
+  margin-bottom: 6px;
+  border: 1px solid #c9772f;
+  border-radius: 3px;
+  background: #f7d98b;
+  cursor: pointer;
+}
+.meta { display: flex; justify-content: flex-end; font-size: 12px; color: #9a8570; margin-top: 8px; }
 .meta a { color: #9a8570; }

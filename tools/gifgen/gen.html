@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>GIF frame renderer — Modulabs red</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#F66B6E;--red:#F7585C;--soft:#F98386;--pink:#FDE3E4;--pinkbd:#F3AEB0;--navy:#31538F;
+  --bg:#F5F7FA;--ink:#333333;--ink2:#5b5b62;--muted:#9a9aa0;
+  --sans:'Noto Sans KR',sans-serif;--lat:'Archivo','Noto Sans KR',sans-serif;--mono:'JetBrains Mono','Noto Sans KR',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{overflow:hidden;background:#fff;}
+#stage{position:relative;overflow:hidden;font-family:var(--sans);color:var(--ink);
+  background:linear-gradient(118deg,#fff 0%,var(--bg) 100%);}
+.wm{position:absolute;left:0;top:0;bottom:0;width:380px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(49,83,143,.06),transparent 64%);clip-path:polygon(0 0,52% 0,15% 100%,0 100%);}
+.rule{position:absolute;top:28px;left:40px;right:40px;height:2px;background:#e3e3e6;}
+.rule::before{content:"";position:absolute;left:0;top:-1px;width:170px;height:4px;background:var(--red);}
+.logo{position:absolute;top:42px;right:36px;width:92px;height:34px;object-fit:contain;}
+.eb{position:absolute;top:44px;left:40px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--red);}
+.tt{position:absolute;top:62px;left:40px;font-size:27px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+.tt b{color:var(--red);font-weight:700;}
+.lg{position:absolute;top:84px;right:40px;display:flex;gap:16px;font-size:13.5px;color:var(--ink2);font-weight:500;}
+.lg span{display:flex;align-items:center;gap:6px;}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid;}
+svg{position:absolute;left:0;top:0;}
+.cap{position:absolute;left:40px;right:40px;height:52px;background:#fff;border:1px solid #e6e8ee;border-radius:10px;
+  box-shadow:0 4px 14px rgba(40,50,70,.07);display:flex;align-items:center;gap:18px;padding:0 22px 0 26px;overflow:hidden;}
+.cap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red);}
+.cap .n{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--red);letter-spacing:.04em;min-width:44px;}
+.cap .t{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;}
+.cap .t .k{color:var(--red);}
+.prog{position:absolute;left:0;bottom:0;height:4px;background:var(--red);}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="scenes.js"></script>
+<script>
+const [id, f] = (location.hash.slice(1)||'p1/0').split('/');
+// draw once so every glyph subset gets requested, wait for all fonts, then draw again with real metrics
+renderFrame(id, +f);
+const want = ['500 16px "Noto Sans KR"','700 16px "Noto Sans KR"','900 16px "Noto Sans KR"','800 16px "Archivo"','700 16px "Archivo"',
+  '500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'].map(x => document.fonts.load(x, document.getElementById('stage').textContent));
+Promise.all(want).then(() => document.fonts.ready).then(() => renderFrame(id, +f));
+</script>
+</body>
+</html>

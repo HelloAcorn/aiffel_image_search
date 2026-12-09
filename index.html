@@ -4,15 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIFFEL 자료 검색</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>AIFFEL 자료 검색</h1>
-    <p class="sub">아이펠 학습 자료 검색 창입니다.</p>
-    <input id="q" type="search" placeholder="예: 라우팅, 병렬, evaluator, RAG State" autofocus autocomplete="off">
-    <p id="status"></p>
+  <header class="hero">
+    <div class="deco" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="inner">
+      <div class="top">
+        <span class="eyebrow">AIFFEL · LangGraph</span>
+        <img class="logo" src="assets/modulabs-logo-white.png" alt="모두의연구소">
+      </div>
+      <h1>AIFFEL 자료 검색</h1>
+      <p class="sub">아이펠 학습 자료 검색 창입니다.</p>
+      <div class="search">
+        <input id="q" type="search" placeholder="예: 라우팅, 병렬, evaluator, RAG State" autofocus autocomplete="off">
+      </div>
+    </div>
   </header>
+  <div class="bar"><p id="status"></p></div>
   <main id="grid"></main>
   <script src="gifs.js"></script>
   <script src="search.js"></script>

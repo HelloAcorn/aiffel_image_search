@@ -1,0 +1,66 @@
+"""Render every frame of gen.html with headless Chrome and assemble the GIFs.
+
+usage: python build.py [scene ...] [--out DIR] [--frames-only]
+  scenes: p1 p2 p3 p4 p5 ovp rag (default: all)
+Frame timings come from durations.json (per-frame delays in ms); a GIF missing there
+gets 1500 ms per frame and 3000 ms on the last one.
+Style rules and the checklist for adding a scene: see CLAUDE.md in this folder.
+"""
+import json, os, subprocess, sys, pathlib
+from PIL import Image
+
+HERE = pathlib.Path(__file__).resolve().parent
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+SCENES = {  # id: (gif file, size, frame count)
+    "p1": ("pattern1_min.gif", (1200, 600), 6),
+    "p2": ("pattern2_min.gif", (1200, 600), 7),
+    "p3": ("pattern3_parallel.gif", (1200, 720), 15),
+    "p4": ("pattern4_min.gif", (1200, 600), 8),
+    "p5": ("pattern5_min.gif", (1200, 600), 6),
+    "ovp": ("orchestrator_vs_parallel_dot.gif", (1200, 784), 9),
+    "rag": ("rag-state_edit.gif", (1200, 940), 13),
+}
+
+
+def shoot(sid, i, size, outdir):
+    png = outdir / f"{sid}_{i:02d}.png"
+    url = (HERE / "gen.html").as_uri() + f"#{sid}/{i}"
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                    "--force-device-scale-factor=1", f"--window-size={size[0]},{size[1]}",
+                    "--virtual-time-budget=4000", f"--screenshot={png}", url],
+                   check=True, capture_output=True)
+    im = Image.open(png).convert("RGB")
+    if im.size != size:
+        im = im.crop((0, 0, *size))
+        im.save(png)
+    return png
+
+
+def main():
+    args = sys.argv[1:]
+    out = HERE.parent.parent / "gifs"
+    if "--out" in args:
+        k = args.index("--out"); out = pathlib.Path(args[k + 1]); del args[k:k + 2]
+    frames_only = "--frames-only" in args
+    args = [a for a in args if not a.startswith("--")]
+    ids = args or list(SCENES)
+    dur = json.loads((HERE / "durations.json").read_text(encoding="utf-8"))
+    fdir = HERE / "_frames"; fdir.mkdir(exist_ok=True); out.mkdir(parents=True, exist_ok=True)
+    for sid in ids:
+        name, size, n = SCENES[sid]
+        pngs = [shoot(sid, i, size, fdir) for i in range(n)]
+        print(sid, "frames:", n)
+        if frames_only:
+            continue
+        # new GIF without a durations.json entry: 1.5s per step, 3s on the last frame
+        d = list(dur[name]["durations"]) if name in dur else [1500] * (n - 1) + [3000]
+        if len(d) > n:  # fold surplus original frames into the last one
+            d = d[:n - 1] + [sum(d[n - 1:])]
+        ims = [Image.open(p).convert("RGB") for p in pngs]
+        pal = [im.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for im in ims]
+        pal[0].save(out / name, save_all=True, append_images=pal[1:], duration=d, loop=0, optimize=True, disposal=1)
+        print("  ->", out / name, os.path.getsize(out / name) // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,8 @@
 """Render every frame of gen.html with headless Chrome and assemble the GIFs.
 
 usage: python build.py [scene ...] [--out DIR] [--frames-only]
-  scenes: p1 p2 p3 p4 p5 ovp rag (default: all)
+  scenes: p1 p2 p3 p4 p5 ovp rag expo (default: all)
+  A scene whose file ends in .png is saved as one still PNG instead of a GIF.
 Frame timings come from durations.json (per-frame delays in ms); a GIF missing there
 gets 1500 ms per frame and 3000 ms on the last one.
 Style rules and the checklist for adding a scene: see CLAUDE.md in this folder.
@@ -19,6 +20,7 @@ SCENES = {  # id: (gif file, size, frame count)
     "p5": ("pattern5_min.gif", (1200, 600), 6),
     "ovp": ("orchestrator_vs_parallel_dot.gif", (1200, 784), 9),
     "rag": ("rag-state_edit.gif", (1200, 940), 13),
+    "expo": ("expo_structure.png", (1200, 720), 1),  # a .png file name = one still image
 }
 
 
@@ -51,6 +53,10 @@ def main():
         pngs = [shoot(sid, i, size, fdir) for i in range(n)]
         print(sid, "frames:", n)
         if frames_only:
+            continue
+        if name.endswith(".png"):  # still image: save the single frame as-is
+            Image.open(pngs[0]).save(out / name)
+            print("  ->", out / name, os.path.getsize(out / name) // 1024, "KB")
             continue
         # new GIF without a durations.json entry: 1.5s per step, 3s on the last frame
         d = list(dur[name]["durations"]) if name in dur else [1500] * (n - 1) + [3000]

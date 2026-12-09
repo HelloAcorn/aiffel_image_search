@@ -111,7 +111,7 @@ function renderFrame(id, i) {
   st.innerHTML = `<div class="wm"></div><div class="rule"></div><img class="logo" src="assets/modulabs-logo-red.png">
     <div class="eb">${S.eb}</div><div class="tt">${S.title}</div><div class="lg">${lg}</div>
     <svg width="${S.w}" height="${S.h}" viewBox="0 0 ${S.w} ${S.h}">${DEFS()}${S.draw(F, i)}</svg>
-    <div class="cap" style="top:${S.h - 78}px"><span class="n">${n}</span><span class="t">${F.cap}</span></div>
+    <div class="cap" style="top:${S.h - 78}px">${n ? `<span class="n">${n}</span>` : ''}<span class="t">${F.cap}</span></div>
     <div class="prog" style="width:${((i + 1) / S.frames.length * 100).toFixed(2)}%"></div>`;
   document.title = 'ready';
 }
@@ -431,6 +431,38 @@ SCENES.rag = {
     };
     L.forEach((k, i) => s += row(k, i, 76, 210, 500));
     R.forEach((k, i) => s += row(k, i, 640, 780, 490));
+    return s;
+  },
+};
+
+/* ---------- Expo 구조 (정지 이미지 1장) ---------- */
+SCENES.expo = {
+  file:'expo_structure.png', w:1200, h:720, eb:'AIFFEL · Expo',
+  title:'<b>Expo</b> · 구조', legend:[],
+  frames:[
+    { n:'', cap:'노트북에서 앱을 다운시키는 서버를 열어서 <span class="k">Expo Go</span> 앱을 통해 다운받아서 사용한다' },
+  ],
+  draw() {
+    const T = 176, H = 432;
+    let s = txt(40, 146, '코드는 노트북에, 실행은 폰의 Expo Go 안에서', { size:17, weight:500, fill:C.ink2, anchor:'start' });
+    const panel = (x, t) => `<rect x="${x}" y="${T}" width="460" height="${H}" rx="14" fill="rgba(255,255,255,.78)" stroke="#E3E5EA" stroke-width="1.5" filter="url(#sh)"/>` +
+      txt(x + 26, T + 38, t, { size:20, weight:700, anchor:'start' });
+    s += panel(60, '노트북') + panel(680, '폰');
+    // Expo Go frame inside the phone
+    s += `<rect x="704" y="${T + 60}" width="412" height="${H - 92}" rx="12" fill="#FFF8F8" stroke="${C.pinkbd}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    s += txt(728, T + 94, 'Expo Go', { size:19, weight:700, fam:LAT, fill:C.red, anchor:'start' });
+    // edges: code → server, server ⇢ app (same Wi-Fi, QR)
+    s += edges([
+      { p:[[290, T + 166], [290, T + 290]], st:'on', arrow:false },
+      { p:[[480, T + 338], [600, T + 338], [600, T + 172], [728, T + 172]], st:'hot', dash:1 },
+    ]);
+    s += txt(600, T + 382, 'QR코드로', { size:16, weight:700, fill:C.red, halo:true });
+    s += txt(600, T + 406, '다운로드', { size:16, weight:700, fill:C.red, halo:true });
+    const box = { w:380, h:96, fs:22, subSize:16 };
+    s += node({ ...box, x:100, y:T + 70, kind:'llm', t:'내 앱 코드', sub:'화면 · 기능' });
+    s += node({ ...box, x:100, y:T + 290, kind:'code', t:'Expo 서버', sub:'npx expo start', subMono:1 });
+    s += node({ ...box, w:364, x:728, y:T + 124, kind:'llm', t:'내 앱', sub:'노트북에서 앱 코드를 받아서 실행' });
+    s += node({ ...box, w:364, x:728, y:T + 268, kind:'code', t:'기본 기능', sub:'카메라 · 저장 등 내장' });
     return s;
   },
 };

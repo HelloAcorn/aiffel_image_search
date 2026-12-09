@@ -55,5 +55,12 @@ window.GIFS = [
     "title": "뉴스레터 에이전트: 노드 다섯 개가 한 줄로",
     "keywords": ["뉴스레터", "newsletter", "뉴스레터 에이전트", "newsletter agent", "직렬", "한 줄", "순차", "수집", "collect", "선별", "select", "요약", "draft", "검수", "verify", "발행", "publish", "디스코드", "discord", "AI 소식", "articles", "picked", "drafts", "verified", "message", "State", "LangGraph", "실습", "6-2"],
     "description": "뉴스레터 에이전트의 노드 흐름"
+  },
+  {
+    "file": "expo_structure.png",
+    "node": "7-12.13 expo로 휴대폰 앱 만들기",
+    "title": "Expo 구조",
+    "keywords": ["Expo", "엑스포", "Expo Go", "엑스포 고", "Expo 서버", "npx expo start", "QR", "QR코드", "다운로드", "노트북", "폰", "휴대폰", "모바일", "앱", "모바일 앱", "React Native", "리액트 네이티브", "카메라", "기본 기능", "개발 서버", "mobile app", "7-12"],
+    "description": "Expo 앱이 폰에서 실행되는 구조"
   }
 ];

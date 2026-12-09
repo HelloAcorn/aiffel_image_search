@@ -48,5 +48,12 @@ window.GIFS = [
     "title": "RAG에서 State 예시",
     "keywords": ["RAG", "State", "상태", "스테이트", "리듀서", "reducer", "문서 검색", "retrieve", "웹 검색", "web search", "평가자", "relevance", "관련성", "답변 생성", "re-generate", "재생성", "retry_count", "context", "LangGraph"],
     "description": "RAG 그래프를 지나며 State가 바뀌는 과정"
+  },
+  {
+    "file": "newsletter_agent.png",
+    "node": "6-2.3 newsletter",
+    "title": "뉴스레터 에이전트: 노드 다섯 개가 한 줄로",
+    "keywords": ["뉴스레터", "newsletter", "뉴스레터 에이전트", "newsletter agent", "직렬", "한 줄", "순차", "수집", "collect", "선별", "select", "요약", "draft", "검수", "verify", "발행", "publish", "디스코드", "discord", "AI 소식", "articles", "picked", "drafts", "verified", "message", "State", "LangGraph", "실습", "6-2"],
+    "description": "뉴스레터 에이전트의 노드 흐름"
   }
 ];

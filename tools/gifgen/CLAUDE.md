@@ -29,7 +29,7 @@ Every GIF in this repo is made with this tool, in this style. Do not go back to 
 **Frame layout** (width 1200, height is set per scene):
 - y 0–110: header. It is drawn automatically by `renderFrame()`: rule (red 170px + gray), red mono eyebrow `AIFFEL · <node>`, title (`<b>패턴 N</b> · name`, where the `<b>` part shows in red), logo and legend at the top right. Keep diagram content out of this band.
 - Diagram band: from y≈120 to `h-90`. Center the diagram horizontally and use the width.
-- `h-78`: the caption card (white card, red stripe on the left, counter `n/N`, and `END` on the last frame). The thin red progress bar at the very bottom is also automatic.
+- `h-78`: the caption card (white card, red stripe on the left, counter `n/N`, and `END` on the last frame). There is no progress bar along the bottom edge (it was removed on purpose; do not add it back).
 
 **Node states** (`node({st})`):
 - `n`: normal.

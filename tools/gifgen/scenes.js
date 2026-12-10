@@ -111,8 +111,7 @@ function renderFrame(id, i) {
   st.innerHTML = `<div class="wm"></div><div class="rule"></div><img class="logo" src="assets/modulabs-logo-red.png">
     <div class="eb">${S.eb}</div><div class="tt">${S.title}</div><div class="lg">${lg}</div>
     <svg width="${S.w}" height="${S.h}" viewBox="0 0 ${S.w} ${S.h}">${DEFS()}${S.draw(F, i)}</svg>
-    <div class="cap" style="top:${S.h - 78}px">${n ? `<span class="n">${n}</span>` : ''}<span class="t">${F.cap}</span></div>
-    <div class="prog" style="width:${((i + 1) / S.frames.length * 100).toFixed(2)}%"></div>`;
+    <div class="cap" style="top:${S.h - 78}px">${n ? `<span class="n">${n}</span>` : ''}<span class="t">${F.cap}</span></div>`;
   document.title = 'ready';
 }
 

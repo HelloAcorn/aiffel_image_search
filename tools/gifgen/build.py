@@ -22,6 +22,7 @@ SCENES = {  # id: (gif file, size, frame count)
     "p5": ("pattern5_min.gif", (1200, 600), 6),
     "ovp": ("orchestrator_vs_parallel_dot.gif", (1200, 784), 9),
     "rag": ("rag-state_edit.gif", (1200, 940), 13),
+    "wva": ("workflow_vs_agent.gif", (1200, 784), 8),
     "expo": ("expo_structure.png", (1200, 720), 1),  # a .png file name = one still image
 }
 

@@ -29,7 +29,9 @@ if (!Array.isArray(GIFS)) {
 const seen = new Set();
 for (const [i, g] of GIFS.entries()) {
   const at = `#${i} (${g.file ?? "?"})`;
-  for (const k of ["file", "node", "title", "description"]) {
+  // node는 선택: 특정 AIFFEL 노드에 속하지 않는 자료는 빼도 된다 (카드에 노드 칩이 안 보임)
+  if (g.node !== undefined && (typeof g.node !== "string" || !g.node.trim())) errors.push(`${at}: 'node'를 쓰려면 빈 값이 아니어야 합니다 (없으면 필드를 빼세요)`);
+  for (const k of ["file", "title", "description"]) {
     if (typeof g[k] !== "string" || !g[k].trim()) errors.push(`${at}: '${k}' 값이 비어 있습니다`);
   }
   if (!Array.isArray(g.keywords) || g.keywords.length === 0) errors.push(`${at}: 'keywords'가 비어 있습니다`);

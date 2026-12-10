@@ -466,3 +466,68 @@ SCENES.expo = {
     return s;
   },
 };
+
+/* ---------- Workflow vs Agent ---------- */
+SCENES.wva = {
+  file:'workflow_vs_agent.gif', w:1200, h:784, eb:'AIFFEL · Agent',
+  title:'<b>Workflow</b>와 <b>Agent</b>의 차이점', legend:[['llm','LLM 호출'],['code','코드 · 도구']],
+  frames:(() => {
+    const L = (e, s, out) => ({ le:e, ls:s, lo:out || 'n' });
+    const i = 'idle', h = 'hot', o = 'on';
+    return [
+      { ...L([i,i,i,i], ['n','n','n']), ri:i, llm:'n', k:0, n:'1/8', cap:'같은 요청을 두 방식으로 처리' },
+      { ...L([h,i,i,i], ['act','n','n']), ri:h, llm:'act', k:0, think:1, n:'2/8', cap:'Workflow는 정해진 1단계부터 · Agent는 <span class="k">LLM이 먼저 판단</span>' },
+      { ...L([o,h,i,i], ['n','act','n']), ri:o, llm:'n', k:1, tl:[0,'down'], n:'3/8', cap:'Agent: LLM이 <span class="k">검색</span> 도구를 고름' },
+      { ...L([o,o,h,i], ['n','n','act']), ri:o, llm:'act', k:1, tl:[0,'up'], n:'4/8', cap:'검색 결과를 보고 다음 행동을 다시 정함' },
+      { ...L([o,o,o,h], ['n','n','n'], 'done'), ri:o, llm:'n', k:2, tl:[1,'down'], n:'5/8', cap:'Workflow는 끝 · Agent는 <span class="k">계산</span>이 더 필요하다고 판단' },
+      { ...L([o,o,o,o], ['n','n','n'], 'done'), ri:o, llm:'act', k:2, tl:[1,'up'], n:'6/8', cap:'도구 결과가 다시 LLM으로' },
+      { ...L([o,o,o,o], ['n','n','n'], 'done'), ri:o, llm:'n', k:2, ro:h, out:'done', n:'7/8', cap:'LLM이 “이제 충분하다”고 판단하면 끝' },
+      { ...L([o,o,o,o], ['n','n','n'], 'done'), ri:o, llm:'n', k:2, ro:o, out:'done', n:'끝', cap:'Workflow: <span class="k">개발자가</span> 흐름을 정함 · Agent: <span class="k">LLM이</span> 실행 중에 정함' },
+    ];
+  })(),
+  draw(F) {
+    const panel = (x, t, sub) => `<rect x="${x}" y="140" width="540" height="552" rx="14" fill="rgba(255,255,255,.78)" stroke="#E3E5EA" stroke-width="1.5" filter="url(#sh)"/>` +
+      txt(x + 26, 178, t, { size:20, weight:700, anchor:'start' }) + txt(x + 26, 203, sub, { size:14.5, weight:500, fill:C.ink2, anchor:'start' });
+    let s = panel(40, 'Workflow', '개발자가 코드로 순서를 정해 둠') + panel(620, 'Agent', 'LLM이 도구를 골라 쓰며 스스로 진행');
+
+    // left: fixed chain
+    const cx = 310, Y = [290, 370, 450];
+    s += edges([
+      { p:[[cx,268],[cx,290]], st:F.le[0] },
+      { p:[[cx,346],[cx,370]], st:F.le[1] },
+      { p:[[cx,426],[cx,450]], st:F.le[2] },
+      { p:[[cx,506],[cx,530]], st:F.le[3] },
+    ]);
+    s += node({ x:cx - 50, y:228, w:100, h:40, t:'In', fs:17 });
+    [['1단계 · 요약','llm'],['2단계 · 검수','llm'],['3단계 · 발행','code']].forEach(([t, k], j) =>
+      s += node({ x:cx - 110, y:Y[j], w:220, h:56, kind:k, t, fs:18, st:F.ls[j] }));
+    s += node({ x:cx - 50, y:530, w:100, h:40, t:'Out', fs:17, st:F.lo });
+    s += txt(cx, 616, `순서: <tspan fill="${C.red}" font-weight="900">미리 정해짐</tspan>`, { size:21, weight:700, raw:1 });
+    s += txt(cx, 644, '언제 실행해도 같은 길 · 예측하기 쉬움', { size:14.5, fill:C.ink2 });
+
+    // right: agent loop
+    const ax = 860, tools = [['검색', 768], ['계산', 860], ['파일', 952]];
+    const E = [{ p:[[ax,268],[ax,300]], st:F.ri }, { p:[[980,332],[1040,332]], st:F.ro || 'idle', dash:1 }];
+    tools.forEach(([, tx], j) => {
+      const used = j < F.k, cur = F.tl && F.tl[0] === j;
+      const down = cur && F.tl[1] === 'down' ? 'hot' : used ? 'on' : 'idle';
+      const up = cur && F.tl[1] === 'up' ? 'hot' : (used && !(cur && F.tl[1] === 'down')) ? 'on' : 'idle';
+      E.push({ p:[[tx - 9,364],[tx - 9,440]], st:down, dash:1 }, { p:[[tx + 9,440],[tx + 9,364]], st:up, dash:1 });
+    });
+    s += edges(E);
+    s += node({ x:ax - 50, y:228, w:100, h:40, t:'In', fs:17 });
+    s += node({ x:740, y:300, w:240, h:64, kind:'llm', t:'LLM', sub:'다음 행동 결정', fs:20, subSize:13.5, st:F.llm });
+    if (F.think) s += badge(ax, 288, '무엇을 할까?', 'warn', 'middle', 13);
+    tools.forEach(([t, tx], j) => {
+      const cur = F.tl && F.tl[0] === j && F.tl[1] === 'down';
+      s += node({ x:tx - 40, y:440, w:80, h:46, kind:'code', t, fs:15, st:cur ? 'act' : 'n' });
+    });
+    s += txt(ax, 518, '도구 상자 · LLM이 골라 씀', { size:13, fill:C.muted });
+    s += node({ x:1040, y:312, w:96, h:40, t:'Out', fs:17, st:F.out || 'n' });
+    s += txt(1088, 380, '끝낼지도', { size:13, fill:C.muted });
+    s += txt(1088, 398, 'LLM이 판단', { size:13, fill:C.muted });
+    s += txt(890, 616, `도구 호출: <tspan fill="${C.red}" font-weight="900">${F.k}회</tspan>`, { size:21, weight:700, raw:1 });
+    s += txt(890, 644, '상황 보고 결정 · 실행마다 길이 달라질 수 있음', { size:14.5, fill:C.ink2 });
+    return s;
+  },
+};

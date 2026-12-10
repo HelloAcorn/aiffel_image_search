@@ -58,6 +58,13 @@ window.GIFS = [
     "description": "RAG 그래프를 지나며 State가 바뀌는 과정"
   },
   {
+    "file": "workflow_vs_agent.gif",
+    "frames": 8,
+    "title": "Workflow와 Agent의 차이점",
+    "keywords": ["Workflow", "워크플로", "워크플로우", "Agent", "에이전트", "차이", "차이점", "비교", "vs", "도구", "tool", "tool calling", "도구 호출", "LLM", "자율", "스스로 판단", "고정된 흐름", "미리 정해진 순서", "루프", "ReAct", "LangGraph"],
+    "description": "흐름을 누가 정하는지 비교"
+  },
+  {
     "file": "newsletter_agent.png",
     "node": "6-2.3 newsletter",
     "title": "뉴스레터 에이전트: 노드 다섯 개가 한 줄로",

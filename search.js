@@ -64,7 +64,7 @@ function render(list) {
     card.className = "card";
     const src = "gifs/" + encodeURIComponent(item.file);
     card.innerHTML = `
-      <a class="img" href="${src}" target="_blank" rel="noopener"><img loading="lazy" alt=""></a>
+      <a class="img" href="${src}" title="눌러서 한 장씩 보기"><img loading="lazy" alt=""><span class="hint"></span></a>
       <div class="body">
         <span class="node"></span>
         <h2></h2>
@@ -81,6 +81,8 @@ function render(list) {
     card.querySelector("h2").textContent = item.title;
     card.querySelector("p").textContent = item.description;
     card.querySelector("a[download]").href = src;
+    card.querySelector(".hint").textContent = item.frames > 1 ? `▶ ${item.frames}장 넘겨 보기` : "크게 보기";
+    card.querySelector("a.img").onclick = (e) => { e.preventDefault(); openViewer(item); };
     $grid.appendChild(card);
   }
 }
@@ -108,6 +110,72 @@ function update() {
     : `"${raw}"와 맞는 GIF가 없습니다. 다른 키워드를 써 보세요.`;
   render(ranked);
 }
+
+// ---------- 프레임 뷰어 ----------
+// 카드를 누르면 frames/<파일명>/01.png 부터 한 장씩 띄운다. 그림을 누르거나 → 키로 다음 장, ← 키로 이전 장.
+// frames 값이 없는 항목(정지 이미지)은 원본 한 장만 크게 띄운다.
+const $v = document.getElementById("viewer");
+const $vImg = $v.querySelector(".v-img");
+const $vTitle = $v.querySelector(".v-title");
+const $vCount = $v.querySelector(".v-count");
+const $vGif = $v.querySelector(".v-gif");
+const $vBar = $v.querySelector(".v-bar i");
+let vItem = null, vIdx = 0, vPlaying = false;
+
+const frameSrc = (item, i) => {
+  if (!(item.frames > 1)) return "gifs/" + encodeURIComponent(item.file);
+  const stem = item.file.replace(/\.[^.]+$/, "");
+  return `frames/${encodeURIComponent(stem)}/${String(i + 1).padStart(2, "0")}.png`;
+};
+
+function showFrame() {
+  const n = vItem.frames > 1 ? vItem.frames : 1;
+  vPlaying = false;
+  $vImg.src = frameSrc(vItem, vIdx);
+  $vCount.textContent = n > 1 ? `${vIdx + 1} / ${n}` : "";
+  $vBar.style.width = ((vIdx + 1) / n * 100) + "%";
+  $vGif.textContent = "▶ GIF 재생";
+  $v.classList.toggle("single", n === 1);
+  // 다음 장 미리 받아 두기
+  if (vIdx + 1 < n) new Image().src = frameSrc(vItem, vIdx + 1);
+}
+function step(d) {
+  const n = vItem.frames > 1 ? vItem.frames : 1;
+  if (n === 1) return;
+  vIdx = (vIdx + d + n) % n;
+  showFrame();
+}
+function openViewer(item) {
+  vItem = item; vIdx = 0;
+  $vTitle.textContent = item.title;
+  $v.querySelector(".v-dl").href = "gifs/" + encodeURIComponent(item.file);
+  showFrame();
+  $v.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeViewer() {
+  $v.hidden = true;
+  $vImg.removeAttribute("src");
+  document.body.style.overflow = "";
+}
+$vImg.onclick = () => step(1);
+$v.querySelector(".v-next").onclick = () => step(1);
+$v.querySelector(".v-prev").onclick = () => step(-1);
+$v.querySelector(".v-close").onclick = closeViewer;
+$v.onclick = (e) => { if (e.target === $v) closeViewer(); };
+$vGif.onclick = () => {
+  if (vPlaying) { showFrame(); return; }
+  vPlaying = true;
+  $vImg.src = "gifs/" + encodeURIComponent(vItem.file);
+  $vCount.textContent = "GIF";
+  $vGif.textContent = "■ 한 장씩 보기";
+};
+document.addEventListener("keydown", (e) => {
+  if ($v.hidden) return;
+  if (e.key === "Escape") closeViewer();
+  else if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") step(-1);
+});
 
 // 데이터는 gifs.js(window.GIFS)에서 온다. fetch를 쓰지 않아 index.html을 더블클릭해 열어도 동작한다.
 items = window.GIFS || [];

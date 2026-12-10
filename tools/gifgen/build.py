@@ -3,6 +3,8 @@
 usage: python build.py [scene ...] [--out DIR] [--frames-only]
   scenes: p1 p2 p3 p4 p5 ovp rag expo (default: all)
   A scene whose file ends in .png is saved as one still PNG instead of a GIF.
+  Every GIF scene also writes its frames to frames/<gif stem>/NN.png for the site's frame viewer
+  (this happens with --frames-only too, so you can refresh the viewer frames without touching the GIF).
 Frame timings come from durations.json (per-frame delays in ms); a GIF missing there
 gets 1500 ms per frame and 3000 ms on the last one.
 Style rules and the checklist for adding a scene: see CLAUDE.md in this folder.
@@ -52,6 +54,14 @@ def main():
         name, size, n = SCENES[sid]
         pngs = [shoot(sid, i, size, fdir) for i in range(n)]
         print(sid, "frames:", n)
+        if n > 1:  # frame-by-frame viewer on the site: frames/<gif stem>/01.png, 02.png, ...
+            vdir = HERE.parent.parent / "frames" / pathlib.Path(name).stem
+            if vdir.exists():
+                for old in vdir.glob("*.png"): old.unlink()
+            vdir.mkdir(parents=True, exist_ok=True)
+            for i, png in enumerate(pngs, 1):
+                Image.open(png).convert("RGB").save(vdir / f"{i:02d}.png", optimize=True)
+            print("  -> frames/" + vdir.name, n, "PNG")
         if frames_only:
             continue
         if name.endswith(".png"):  # still image: save the single frame as-is

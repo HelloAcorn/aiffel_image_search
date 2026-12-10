@@ -1,7 +1,9 @@
 // GIF 목록. 새 GIF를 추가하려면 gifs/ 폴더에 파일을 넣고 여기에 항목을 하나 추가하세요.
+// "frames": N 이 있으면 카드를 눌렀을 때 frames/<파일명>/01.png ~ N 장을 한 장씩 넘겨 볼 수 있습니다 (gifgen build.py가 만듦).
 window.GIFS = [
   {
     "file": "pattern1_min.gif",
+    "frames": 6,
     "node": "6-1 LangGraph",
     "title": "패턴 1: 프롬프트 체이닝",
     "keywords": ["프롬프트 체이닝", "체이닝", "체인", "prompt chaining", "chaining", "chain", "순차", "단계", "직렬", "LLM 호출", "LangGraph", "워크플로", "패턴1"],
@@ -9,6 +11,7 @@ window.GIFS = [
   },
   {
     "file": "pattern2_min.gif",
+    "frames": 7,
     "node": "6-1 LangGraph",
     "title": "패턴 2: 라우팅",
     "keywords": ["라우팅", "routing", "router", "라우터", "분류", "classify", "분기", "조건부 엣지", "conditional edge", "용어", "예시", "요약", "LangGraph", "워크플로", "패턴2"],
@@ -16,6 +19,7 @@ window.GIFS = [
   },
   {
     "file": "pattern3_parallel.gif",
+    "frames": 15,
     "node": "6-1 LangGraph",
     "title": "패턴 3: 병렬화",
     "keywords": ["병렬화", "병렬", "parallelization", "parallel", "동시 실행", "fan-out", "fan-in", "aggregator", "합치기", "서브 에이전트", "subagent", "subgraph", "가장 늦은 노드", "LLM Call", "LangGraph", "워크플로", "패턴3"],
@@ -23,6 +27,7 @@ window.GIFS = [
   },
   {
     "file": "pattern4_min.gif",
+    "frames": 8,
     "node": "6-1 LangGraph",
     "title": "패턴 4: 오케스트레이터-워커",
     "keywords": ["오케스트레이터", "워커", "오케스트레이터-워커", "orchestrator", "worker", "orchestrator-worker", "Send", "Send API", "동적 분배", "섹션", "synthesize", "종합", "합성", "LangGraph", "워크플로", "패턴4"],
@@ -30,6 +35,7 @@ window.GIFS = [
   },
   {
     "file": "orchestrator_vs_parallel_dot.gif",
+    "frames": 9,
     "node": "6-1 LangGraph",
     "title": "오케스트레이터-워커 vs 병렬화 비교",
     "keywords": ["오케스트레이터", "워커", "병렬화", "병렬", "비교", "차이", "vs", "orchestrator", "worker", "parallel", "parallelization", "Send", "동적", "정적", "LangGraph", "워크플로"],
@@ -37,6 +43,7 @@ window.GIFS = [
   },
   {
     "file": "pattern5_min.gif",
+    "frames": 6,
     "node": "6-1 LangGraph",
     "title": "패턴 5: 평가자-최적화자",
     "keywords": ["평가자", "최적화자", "평가자-최적화자", "evaluator", "optimizer", "evaluator-optimizer", "피드백", "루프", "반복", "재시도", "생성", "평가", "PASS", "통과", "불합격", "LangGraph", "워크플로", "패턴5"],
@@ -44,6 +51,7 @@ window.GIFS = [
   },
   {
     "file": "rag-state_edit.gif",
+    "frames": 13,
     "node": "6-1 LangGraph",
     "title": "RAG에서 State 예시",
     "keywords": ["RAG", "State", "상태", "스테이트", "리듀서", "reducer", "문서 검색", "retrieve", "웹 검색", "web search", "평가자", "relevance", "관련성", "답변 생성", "re-generate", "재생성", "retry_count", "context", "LangGraph"],

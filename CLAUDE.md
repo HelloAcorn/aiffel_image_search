@@ -4,10 +4,12 @@ A static site for finding the animated GIFs used in the AIFFEL LangGraph study n
 
 ## Structure
 - `index.html` + `search.js` + `style.css`: the search page. There is no build tool and no dependency. Opening it by double-click also works.
-- `gifs.js`: the `window.GIFS` array, one entry per GIF (`file`, `node`, `title`, `keywords`, `description`).
+- `gifs.js`: the `window.GIFS` array, one entry per GIF (`file`, `frames`, `node`, `title`, `keywords`, `description`).
+  - `frames` is the GIF's frame count. Clicking a card opens the frame viewer, which steps through `frames/<file stem>/01.png` … `NN.png` (click the image or press → for the next frame). Leave `frames` out for a still image (PNG); the viewer then shows the file itself.
   - `node` is the AIFFEL node the GIF is used in. It is shown on the card.
   - `keywords` and `file` are used only for search and never appear on screen.
-- `gifs/`: the GIF files themselves.
+- `gifs/`: the GIF files themselves (and still PNGs).
+- `frames/`: full-quality PNG frames for the viewer, one folder per GIF. `build.py` writes them; do not hand-edit.
 - `tools/gifgen/`: the generator for the GIFs. **Read `tools/gifgen/CLAUDE.md` before making or editing a GIF.**
 
 ## GIF style rule (important)
@@ -31,8 +33,9 @@ A static site for finding the animated GIFs used in the AIFFEL LangGraph study n
 
 ## Adding a GIF (summary)
 1. Follow the scene checklist in `tools/gifgen/CLAUDE.md` (`scenes.js` + `build.py` + `durations.json`).
-2. Run `python tools/gifgen/build.py <scene-id>`. The result goes to `gifs/<file>.gif`.
-3. Add an entry to `gifs.js`, then run `node tools/check_gifs.mjs <query...>` to validate it and preview the search ranking.
+2. Run `python tools/gifgen/build.py <scene-id>`. The result goes to `gifs/<file>.gif`, and its frames go to `frames/<file stem>/`.
+   A scene whose `file` ends in `.png` is saved as one still PNG.
+3. Add an entry to `gifs.js` (with `"frames": <frame count>` for a GIF), then run `node tools/check_gifs.mjs <query...>` to validate it and preview the search ranking.
 4. Open a few of the rendered frames in `tools/gifgen/_frames/` and check them for overflow, overlap, broken glyphs and a missing logo.
 
 ## Notes

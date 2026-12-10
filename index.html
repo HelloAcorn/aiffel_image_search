@@ -26,6 +26,25 @@
   </header>
   <div class="bar"><p id="status"></p></div>
   <main id="grid"></main>
+  <div id="viewer" hidden>
+    <div class="v-box">
+      <div class="v-head">
+        <span class="v-title"></span>
+        <span class="v-count"></span>
+        <button class="v-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="v-stage">
+        <button class="v-prev" aria-label="이전 장">‹</button>
+        <img class="v-img" alt="">
+        <button class="v-next" aria-label="다음 장">›</button>
+      </div>
+      <div class="v-bar"><i></i></div>
+      <div class="v-foot">
+        <span class="v-help">그림을 누르거나 → 키로 다음 장 · ← 이전 장 · Esc 닫기</span>
+        <span class="v-actions"><button class="v-gif"></button><a class="v-dl" download>다운로드</a></span>
+      </div>
+    </div>
+  </div>
   <script src="gifs.js"></script>
   <script src="search.js"></script>
 </body>

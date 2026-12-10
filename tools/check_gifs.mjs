@@ -37,6 +37,21 @@ for (const [i, g] of GIFS.entries()) {
     if (seen.has(g.file)) errors.push(`${at}: 같은 file이 두 번 들어 있습니다`);
     seen.add(g.file);
     if (!fs.existsSync(path.join(root, "gifs", g.file))) errors.push(`${at}: gifs/${g.file} 파일이 없습니다`);
+    // 프레임 뷰어: frames/<파일명>/01.png ~ NN.png 가 정확히 frames 장 있어야 한다
+    const fdir = path.join(root, "frames", g.file.replace(/\.[^.]+$/, ""));
+    if (g.frames !== undefined) {
+      if (!Number.isInteger(g.frames) || g.frames < 2) errors.push(`${at}: 'frames'는 2 이상의 정수여야 합니다`);
+      else {
+        for (let k = 1; k <= g.frames; k++) {
+          const f = String(k).padStart(2, "0") + ".png";
+          if (!fs.existsSync(path.join(fdir, f))) errors.push(`${at}: frames/${path.basename(fdir)}/${f} 가 없습니다`);
+        }
+        const extra = fs.existsSync(fdir) ? fs.readdirSync(fdir).filter((f) => f.endsWith(".png")).length - g.frames : 0;
+        if (extra > 0) warns.push(`${at}: frames 폴더에 PNG가 ${extra}장 더 있습니다 (frames 값과 다름)`);
+      }
+    } else if (g.file.toLowerCase().endsWith(".gif")) {
+      warns.push(`${at}: 'frames'가 없어 한 장씩 넘겨 보기가 안 됩니다 (build.py로 프레임을 만들고 frames 값을 넣으세요)`);
+    }
   }
   const text = `${g.title ?? ""} ${g.description ?? ""}`;
   if (/도트/.test(text)) errors.push(`${at}: title/description에 옛 스타일 표현 '도트'가 있습니다`);

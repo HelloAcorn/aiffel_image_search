@@ -77,5 +77,13 @@ window.GIFS = [
     "title": "Expo 구조",
     "keywords": ["Expo", "엑스포", "Expo Go", "엑스포 고", "Expo 서버", "npx expo start", "QR", "QR코드", "다운로드", "노트북", "폰", "휴대폰", "모바일", "앱", "모바일 앱", "React Native", "리액트 네이티브", "카메라", "기본 기능", "개발 서버", "mobile app", "7-12"],
     "description": "Expo 앱이 폰에서 실행되는 구조"
+  },
+  {
+    "file": "tls_handshake.gif",
+    "frames": 7,
+    "node": "2-5 네트워크와 배포",
+    "title": "TLS 1.3 핸드셰이크: 왕복 한 번이면 암호화가 시작된다",
+    "keywords": ["TLS", "TLS 1.3", "TLS 핸드셰이크", "핸드셰이크", "핸드쉐이크", "handshake", "TLS handshake", "HTTPS", "SSL", "SSL/TLS", "암호화", "암호화 통신", "보안 연결", "자물쇠", "인증서", "certificate", "CertificateVerify", "인증기관", "CA", "ClientHello", "ServerHello", "Finished", "Application Data", "공개키", "개인키", "세션 키", "대칭키", "키 교환", "공유 키", "ECDHE", "Diffie-Hellman", "1-RTT", "RTT", "왕복", "TLS 1.2", "443", "네트워크", "배포", "도메인", "브라우저", "서버", "network"],
+    "description": "HTTPS 연결이 암호화되기까지의 흐름"
   }
 ];

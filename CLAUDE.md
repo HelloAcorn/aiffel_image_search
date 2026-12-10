@@ -22,7 +22,7 @@ A static site for finding the animated GIFs used in the AIFFEL LangGraph study n
 - `description` is **one short phrase saying what the GIF is** (about 10–20 Korean characters). Examples: "LLM 호출을 순서대로 잇는 흐름", "두 패턴의 노드 개수 차이 비교".
   - Do not explain the GIF's content step by step (no "A → B → C", no example requests, no seconds or counts). The GIF itself shows that.
 - Put search terms (English names, synonyms, node names, related concepts) in `keywords`, not in `description`.
-- `title` follows the GIF's own title (e.g. "패턴 1: 프롬프트 체이닝").
+- `title` follows the GIF's own title (e.g. "프롬프트 체이닝").
 
 ## Page style rule
 - The page (`index.html`, `style.css`) also uses the **모두의연구소 red style**, the same palette as the GIFs:

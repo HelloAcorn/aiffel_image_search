@@ -5,32 +5,32 @@ window.GIFS = [
     "file": "pattern1_min.gif",
     "frames": 6,
     "node": ["6-1 LangGraph", "6-2 뉴스레터 에이전트"],
-    "title": "패턴 1: 프롬프트 체이닝",
-    "keywords": ["프롬프트 체이닝", "체이닝", "체인", "prompt chaining", "chaining", "chain", "순차", "단계", "직렬", "LLM 호출", "LangGraph", "워크플로", "패턴1"],
+    "title": "프롬프트 체이닝",
+    "keywords": ["프롬프트 체이닝", "체이닝", "체인", "prompt chaining", "chaining", "chain", "순차", "단계", "직렬", "LLM 호출", "LangGraph", "워크플로"],
     "description": "LLM 호출을 순서대로 잇는 흐름"
   },
   {
     "file": "pattern2_min.gif",
     "frames": 7,
     "node": ["6-1 LangGraph", "6-4 고객 응대 에이전트"],
-    "title": "패턴 2: 라우팅",
-    "keywords": ["라우팅", "routing", "router", "라우터", "분류", "classify", "분기", "조건부 엣지", "conditional edge", "용어", "예시", "요약", "LangGraph", "워크플로", "패턴2"],
+    "title": "라우팅",
+    "keywords": ["라우팅", "routing", "router", "라우터", "분류", "classify", "분기", "조건부 엣지", "conditional edge", "용어", "예시", "요약", "LangGraph", "워크플로"],
     "description": "요청을 분류해 한 갈래로 보내는 흐름"
   },
   {
     "file": "pattern3_parallel.gif",
     "frames": 15,
     "node": "6-1 LangGraph",
-    "title": "패턴 3: 병렬화",
-    "keywords": ["병렬화", "병렬", "parallelization", "parallel", "동시 실행", "fan-out", "fan-in", "aggregator", "합치기", "서브 에이전트", "subagent", "subgraph", "가장 늦은 노드", "LLM Call", "LangGraph", "워크플로", "패턴3"],
+    "title": "병렬화",
+    "keywords": ["병렬화", "병렬", "parallelization", "parallel", "동시 실행", "fan-out", "fan-in", "aggregator", "합치기", "서브 에이전트", "subagent", "subgraph", "가장 늦은 노드", "LLM Call", "LangGraph", "워크플로"],
     "description": "여러 호출을 동시에 돌리고 합치는 흐름"
   },
   {
     "file": "pattern4_min.gif",
     "frames": 8,
     "node": "6-1 LangGraph",
-    "title": "패턴 4: 오케스트레이터-워커",
-    "keywords": ["오케스트레이터", "워커", "오케스트레이터-워커", "orchestrator", "worker", "orchestrator-worker", "Send", "Send API", "동적 분배", "섹션", "synthesize", "종합", "합성", "LangGraph", "워크플로", "패턴4"],
+    "title": "오케스트레이터-워커",
+    "keywords": ["오케스트레이터", "워커", "오케스트레이터-워커", "orchestrator", "worker", "orchestrator-worker", "Send", "Send API", "동적 분배", "섹션", "synthesize", "종합", "합성", "LangGraph", "워크플로"],
     "description": "LLM이 워커 수를 정해 나눠 맡기는 흐름"
   },
   {
@@ -45,8 +45,8 @@ window.GIFS = [
     "file": "pattern5_min.gif",
     "frames": 6,
     "node": "7-11 Langfuse로 에이전트 품질 지키기",
-    "title": "패턴 5: 평가자-최적화자",
-    "keywords": ["평가자", "최적화자", "평가자-최적화자", "evaluator", "optimizer", "evaluator-optimizer", "피드백", "루프", "반복", "재시도", "생성", "평가", "PASS", "통과", "불합격", "LangGraph", "워크플로", "패턴5"],
+    "title": "평가자-최적화자",
+    "keywords": ["평가자", "최적화자", "평가자-최적화자", "evaluator", "optimizer", "evaluator-optimizer", "피드백", "루프", "반복", "재시도", "생성", "평가", "PASS", "통과", "불합격", "LangGraph", "워크플로"],
     "description": "통과할 때까지 생성·평가를 반복하는 루프"
   },
   {

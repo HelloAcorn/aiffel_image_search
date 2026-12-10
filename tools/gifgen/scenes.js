@@ -118,10 +118,10 @@ function renderFrame(id, i) {
 /* ======================================================================= */
 const SCENES = {};
 
-/* ---------- 패턴 1: 프롬프트 체이닝 ---------- */
+/* ---------- 프롬프트 체이닝 ---------- */
 SCENES.p1 = {
   file:'pattern1_min.gif', w:1200, h:600, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>패턴 1</b> · 프롬프트 체이닝', legend:[['llm','LLM 호출']],
+  title:'<b>프롬프트 체이닝</b>', legend:[['llm','LLM 호출']],
   frames:[
     { one:1, n:'1/6', cap:'한 번에 시키면 → <span class="k">누락 · 흔들림</span>' },
     { e:['idle','idle','idle','idle'], s:['n','n','n'], b:[[0],[0],[0]], n:'2/6', cap:'하나씩 나눠서 순서대로' },
@@ -145,10 +145,10 @@ SCENES.p1 = {
   },
 };
 
-/* ---------- 패턴 2: 라우팅 ---------- */
+/* ---------- 라우팅 ---------- */
 SCENES.p2 = {
   file:'pattern2_min.gif', w:1200, h:600, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>패턴 2</b> · 라우팅', legend:[['llm','LLM 호출']],
+  title:'<b>라우팅</b>', legend:[['llm','LLM 호출']],
   frames:(() => {
     const I = ['idle','idle','idle'], N = ['n','n','n'], Z = [[0],[0],[0]];
     const q1 = '“리듀서가 뭐야?”', q2 = '“한 줄로 정리해 줘”';
@@ -177,10 +177,10 @@ SCENES.p2 = {
   },
 };
 
-/* ---------- 패턴 3: 병렬화 ---------- */
+/* ---------- 병렬화 ---------- */
 SCENES.p3 = {
   file:'pattern3_parallel.gif', w:1200, h:720, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>패턴 3</b> · 병렬화', legend:[['llm','LLM 호출'],['code','코드 노드'],['sub','서브 에이전트']],
+  title:'<b>병렬화</b>', legend:[['llm','LLM 호출'],['code','코드 노드'],['sub','서브 에이전트']],
   frames:(() => {
     const D = ['4초','7초','10초'];
     const f = (el, p, o) => Object.assign({ el, p, cs:p.map(v => v === 'D' ? 'n' : 'act'), ce:['idle','idle','idle'], ie:'on', arr:0, ag:'ghost', at:'대기 중 0/3', ae:'idle', out:'n', sb:['act','ghost'], se:'idle' }, o);
@@ -235,10 +235,10 @@ SCENES.p3 = {
   },
 };
 
-/* ---------- 패턴 4: 오케스트레이터-워커 ---------- */
+/* ---------- 오케스트레이터-워커 ---------- */
 SCENES.p4 = {
   file:'pattern4_min.gif', w:1200, h:600, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>패턴 4</b> · 오케스트레이터-워커', legend:[['llm','LLM 호출'],['worker','Send 워커'],['code','코드 노드']],
+  title:'<b>오케스트레이터-워커</b>', legend:[['llm','LLM 호출'],['worker','Send 워커'],['code','코드 노드']],
   frames:(() => {
     const q1 = '“조건부 엣지 정리해 줘”', q2 = '“리듀서 자세히 알려 줘”';
     return [
@@ -273,10 +273,10 @@ SCENES.p4 = {
   },
 };
 
-/* ---------- 패턴 5: 평가자-최적화자 ---------- */
+/* ---------- 평가자-최적화자 ---------- */
 SCENES.p5 = {
   file:'pattern5_min.gif', w:1200, h:600, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>패턴 5</b> · 평가자-최적화자', legend:[['llm','LLM 호출'],['eval','평가자']],
+  title:'<b>평가자-최적화자</b>', legend:[['llm','LLM 호출'],['eval','평가자']],
   frames:[
     { rd:'', e:['idle','idle','idle'], lp:'idle', g:'n', v:'n', end:'n', n:'1/6', cap:'<span class="k">통과할 때까지</span> 반복' },
     { rd:'라운드 1', e:['hot','idle','idle'], lp:'idle', g:'act', v:'n', end:'n', n:'2/6', cap:'생성' },
@@ -306,7 +306,7 @@ SCENES.p5 = {
 /* ---------- 병렬화 vs 오케스트레이터-워커 ---------- */
 SCENES.ovp = {
   file:'orchestrator_vs_parallel_dot.gif', w:1200, h:784, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>패턴 4</b> · 병렬화 vs 오케스트레이터-워커', legend:[['llm','LLM 호출'],['code','코드 노드'],['worker','Send 워커']],
+  title:'<b>병렬화</b> vs 오케스트레이터-워커', legend:[['llm','LLM 호출'],['code','코드 노드'],['worker','Send 워커']],
   frames:(() => {
     const r1 = '실행 1 · 주제 “조건부 엣지”', r2 = '실행 2 · 주제 “리듀서와 병렬 실행”';
     const L0 = { lt:'idle', ls:'n', lb:0, lbm:'run', le:'idle', ag:'ghost' };

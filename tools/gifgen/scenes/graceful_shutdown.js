@@ -60,13 +60,11 @@ SCENES.graceful_shutdown = {
   file:'graceful_shutdown.gif', w:1200, h:720, eb:'AIFFEL · Zero-downtime Deploy',
   title:'<b>그레이스풀 셧다운</b> · 하던 요청을 마치고 끄기', legend:[['io','사용자 · 요청'],['llm','로드밸런서'],['code','서버']],
   frames:[
-    { e:'on', k:3, st:'n', on:1, n:'1/7', cap:'서버 B가 시간이 걸리는 요청 하나를 처리하는 중' },
-    { e:'on', k:3, st:'act', s:['SIGTERM', 'warn'], on:1, n:'2/7', cap:'B에 <span class="k">종료 신호(SIGTERM)</span>가 온다' },
-    { e:'dim', k:5, st:'act', s:'새 요청 받지 않음', hot:1, n:'3/7', cap:'① 새 요청은 그만 받는다 · 새 요청은 A, C로' },
-    { e:'dim', k:8, st:'act', s:['응답 보냄', 'pass'], n:'4/7', cap:'② 처리 중이던 요청은 <span class="k">끝까지 마친다</span>' },
-    { e:'dim', k:8, st:'dim', s:'종료', n:'5/7', cap:'③ 하던 일이 다 끝나면 그때 끈다' },
-    { e:'dim', k:3, st:'dim', s:['연결 끊김', 'fail'], cut:1, mode:'만약 바로 꺼 버리면', n:'6/7', cap:'바로 끄면 답을 보내던 도중 <span class="k">연결이 끊긴다</span>' },
-    { e:'dim', k:8, st:'dim', s:'종료', note:'새 요청 그만 받기 → 처리 중인 요청 마치기 → 끄기', n:'끝', cap:'그레이스풀 셧다운: <span class="k">하던 요청을 마친 뒤</span> 끈다' },
+    { e:'on', k:3, st:'n', on:1, n:'1/5', cap:'서버 B가 시간이 걸리는 요청 하나를 처리하는 중' },
+    { e:'on', k:3, st:'act', s:['SIGTERM', 'warn'], on:1, n:'2/5', cap:'B에 <span class="k">종료 신호(SIGTERM)</span>가 온다' },
+    { e:'dim', k:5, st:'act', s:'새 요청 받지 않음', hot:1, n:'3/5', cap:'① 새 요청은 그만 받는다 · 새 요청은 A, C로' },
+    { e:'dim', k:8, st:'act', s:['응답 보냄', 'pass'], n:'4/5', cap:'② 처리 중이던 요청은 <span class="k">끝까지 마친다</span>' },
+    { e:'dim', k:8, st:'dim', s:'종료', n:'끝', cap:'③ 하던 요청을 다 마친 뒤에 끈다 = <span class="k">그레이스풀 셧다운</span>' },
   ],
   draw(F) {
     const o = F.hot ? 'hot' : 'on';

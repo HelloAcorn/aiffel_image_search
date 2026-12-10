@@ -100,7 +100,7 @@ window.GIFS = [
     "frames": 7,
     "node": "6-1 LangGraph",
     "title": "리듀서 (reducer)",
-    "keywords": ["리듀서", "reducer", "Annotated", "operator.add", "병합", "merge", "State 병합", "상태 병합", "InvalidUpdateError", "슈퍼스텝", "super-step", "스텝", "병렬 실행", "병렬화", "parallelization", "팬아웃", "fan-out", "팬인", "fan-in", "덮어쓰기", "overwrite", "add_messages", "MessagesState", "LangGraph", "랭그래프", "State"],
+    "keywords": ["리듀서", "reducer", "Annotated", "operator.add", "병합", "merge", "State 병합", "상태 병합", "덮어쓰기", "덮어씌워짐", "overwrite", "슈퍼스텝", "super-step", "스텝", "병렬 실행", "병렬화", "parallelization", "팬아웃", "fan-out", "팬인", "fan-in", "덮어쓰기", "overwrite", "add_messages", "MessagesState", "LangGraph", "랭그래프", "State"],
     "description": "같은 키 동시 쓰기와 리듀서 병합"
   },
   {
@@ -123,7 +123,7 @@ window.GIFS = [
     "frames": 6,
     "node": "6-4 고객 응대 에이전트",
     "title": "혼동 행렬 (confusion matrix)",
-    "keywords": ["혼동 행렬", "혼동행렬", "confusion matrix", "오차 행렬", "분류 평가", "라우터 평가", "라우팅", "재현율", "recall", "정밀도", "precision", "정확도", "accuracy", "F1", "macro F1", "대각선", "오분류", "misclassification", "classification_report", "scikit-learn", "sklearn", "평가 지표", "evaluation", "metrics", "고객 응대 에이전트"],
+    "keywords": ["혼동 행렬", "혼동행렬", "confusion matrix", "오차 행렬", "분류 평가", "라우터 평가", "라우팅", "재현율", "recall", "정밀도", "precision", "정확도", "accuracy", "F1", "macro F1", "TP", "FP", "FN", "True Positive", "False Positive", "False Negative", "Actual", "Predicted", "대각선", "오분류", "misclassification", "classification_report", "scikit-learn", "sklearn", "평가 지표", "evaluation", "metrics", "고객 응대 에이전트"],
     "description": "혼동 행렬을 행과 열로 읽는 법"
   },
   {
@@ -144,7 +144,7 @@ window.GIFS = [
   },
   {
     "file": "sync_vs_async.gif",
-    "frames": 6,
+    "frames": 5,
     "node": "7-1 AI 기능을 서비스로 설계하기",
     "title": "동기 vs 비동기",
     "keywords": ["동기", "비동기", "동기 처리", "비동기 처리", "동기 vs 비동기", "sync", "async", "synchronous", "asynchronous", "처리 방식", "작업 큐", "job queue", "task queue", "워커", "worker", "접수 응답", "완료 알림", "notification", "대기 시간", "latency", "백그라운드 작업", "background job", "LLM 서비스 설계", "AI 서비스"],
@@ -182,22 +182,22 @@ window.GIFS = [
     "description": "yml 한 줄이 러너에서 하는 일"
   },
   {
-    "file": "image_vs_container.png",
+    "file": "docker_image.png",
     "node": "7-6 Dockerfile로 실행 환경 정하기",
-    "title": "이미지 vs 컨테이너",
-    "keywords": ["이미지", "컨테이너", "image", "container", "Docker", "도커", "docker run", "Dockerfile", "도커파일", "Docker 이미지", "컨테이너 이미지", "인스턴스", "instance", "리비전", "revision", "Cloud Run", "실행 환경", "프로세스", "설계도", "틀"],
-    "description": "이미지 하나와 컨테이너 여러 개"
+    "title": "이미지 (Docker image)",
+    "keywords": ["이미지", "도커 이미지", "Docker 이미지", "컨테이너 이미지", "image", "docker image", "container image", "docker build", "빌드", "build", "레이어", "layer", "읽기 전용", "read-only", "레지스트리", "registry", "Artifact Registry", "Docker Hub", "push", "태그", "tag", "FROM", "RUN", "COPY", "CMD", "리비전", "revision", "실행 환경", "틀", "Docker", "도커", "Dockerfile", "도커파일", "Cloud Run"],
+    "description": "앱 실행에 필요한 것을 묶은 틀"
   },
   {
-    "file": "tag_vs_digest.png",
-    "node": "7-7 한 번 만든 이미지로 배포하기",
-    "title": "태그 vs 다이제스트",
-    "keywords": ["태그", "다이제스트", "tag", "digest", "sha256", "이미지 태그", "image tag", "latest", "커밋 SHA", "commit SHA", "이미지 이름", "image name", "Artifact Registry", "아티팩트 레지스트리", "레지스트리", "registry", "저장소", "repository", "docker push", "Docker", "Cloud Run", "리비전", "이미지 승격"],
-    "description": "이미지 이름 구조와 태그·다이제스트 차이"
+    "file": "docker_container.png",
+    "node": "7-6 Dockerfile로 실행 환경 정하기",
+    "title": "컨테이너 (container)",
+    "keywords": ["컨테이너", "도커 컨테이너", "container", "docker container", "docker run", "실행", "프로세스", "process", "쓰기 레이어", "writable layer", "컨테이너 레이어", "환경변수", "포트", "port", "격리", "isolation", "인스턴스", "instance", "stateless", "휘발", "데이터 사라짐", "실행 환경", "Docker", "도커", "Dockerfile", "도커파일", "Cloud Run"],
+    "description": "이미지를 실행한 것"
   },
   {
     "file": "redundancy.gif",
-    "frames": 6,
+    "frames": 5,
     "node": "7-8 로드밸런서로 무중단 배포 구성하기",
     "title": "이중화 (액티브-스탠바이, 액티브-액티브)",
     "keywords": ["이중화", "redundancy", "액티브-스탠바이", "액티브 스탠바이", "active-standby", "액티브-액티브", "액티브 액티브", "active-active", "단일 장애점", "SPOF", "single point of failure", "장애 조치", "failover", "페일오버", "예비 서버", "고가용성", "high availability", "HA", "장애 감지", "서버 고장"],
@@ -205,7 +205,7 @@ window.GIFS = [
   },
   {
     "file": "load_balancer.gif",
-    "frames": 8,
+    "frames": 6,
     "node": "7-8 로드밸런서로 무중단 배포 구성하기",
     "title": "로드밸런서 (load balancer)",
     "keywords": ["로드밸런서", "로드 밸런서", "load balancer", "LB", "로드밸런싱", "load balancing", "부하 분산", "트래픽 분산", "라운드 로빈", "round robin", "서버 여러 대", "스케일 아웃", "scale out", "수평 확장", "리버스 프록시", "reverse proxy", "요청 분배", "무중단 배포", "고가용성"],
@@ -213,15 +213,15 @@ window.GIFS = [
   },
   {
     "file": "health_check.gif",
-    "frames": 8,
+    "frames": 4,
     "node": "7-8 로드밸런서로 무중단 배포 구성하기",
     "title": "헬스체크",
-    "keywords": ["헬스체크", "health check", "/health", "능동 헬스체크", "active health check", "로드밸런서", "load balancer", "장애 서버 제외", "무중단 배포", "zero-downtime deployment", "준비 확인", "readiness"],
+    "keywords": ["헬스체크", "health check", "/health", "능동 헬스체크", "active health check", "로드밸런서", "load balancer", "장애 서버 제외", "무중단 배포", "zero-downtime deployment"],
     "description": "정상인 서버에만 요청을 보내는 확인"
   },
   {
     "file": "rolling_deploy.gif",
-    "frames": 8,
+    "frames": 6,
     "node": "7-8 로드밸런서로 무중단 배포 구성하기",
     "title": "롤링 배포",
     "keywords": ["롤링 배포", "롤링 업데이트", "rolling", "rolling update", "rolling deployment", "무중단 배포", "zero-downtime deployment", "배포 전략", "로드밸런서", "load balancer", "한 대씩 교체", "v1 v2", "새 버전", "점진 배포"],
@@ -245,7 +245,7 @@ window.GIFS = [
   },
   {
     "file": "graceful_shutdown.gif",
-    "frames": 7,
+    "frames": 5,
     "node": "7-8 로드밸런서로 무중단 배포 구성하기",
     "title": "그레이스풀 셧다운",
     "keywords": ["그레이스풀 셧다운", "graceful shutdown", "SIGTERM", "종료 신호", "드레이닝", "draining", "처리 중인 요청", "무중단 배포", "zero-downtime deployment", "연결 끊김", "로드밸런서"],

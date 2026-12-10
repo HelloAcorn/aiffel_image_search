@@ -60,14 +60,10 @@ SCENES.health_check = {
   file:'health_check.gif', w:1200, h:720, eb:'AIFFEL · Load Balancer',
   title:'<b>헬스체크</b> · 정상인 서버에만 요청 보내기', legend:[['io','사용자 · 요청'],['llm','로드밸런서'],['code','서버']],
   frames:[
-    { m:['on','on','on',null], n:'1/8', cap:'로드밸런서 뒤에서 서버 3대가 요청을 받는다' },
-    { m:['ok','ok','ok',null], n:'2/8', cap:'로드밸런서가 몇 초마다 <span class="k">/health</span>로 먼저 묻는다' },
-    { m:['ok','bad','ok',null], n:'3/8', cap:'서버 B가 답하지 않는다' },
-    { m:['hot','out','hot',null], n:'4/8', cap:'실패한 서버는 <span class="k">트래픽에서 뺀다</span>' },
-    { m:['on','out','on','boot'], n:'5/8', cap:'새 서버 D(v2)가 켜지는 중 · 헬스체크 실패라 요청은 아직 안 보낸다' },
-    { m:['on','out','on','ok'], n:'6/8', cap:'D가 준비되어 /health에 200으로 답한다' },
-    { m:['on','out','on','hot'], n:'7/8', cap:'헬스체크를 통과한 뒤에야 D에 <span class="k">요청을 보낸다</span>' },
-    { m:['on','out','on','on'], n:'끝', cap:'헬스체크: <span class="k">정상이라고 답한 서버</span>에만 요청을 보낸다' },
+    { m:['on','on','on',null], n:'1/4', cap:'로드밸런서 뒤에서 서버 3대가 요청을 받는다' },
+    { m:['ok','ok','ok',null], n:'2/4', cap:'로드밸런서가 몇 초마다 <span class="k">/health</span>로 먼저 묻는다' },
+    { m:['ok','bad','ok',null], n:'3/4', cap:'서버 B가 답하지 않는다' },
+    { m:['hot','out','hot',null], n:'끝', cap:'헬스체크에 실패한 서버는 <span class="k">트래픽에서 제외</span>시킨다' },
   ],
   draw(F) {
     const sv = (t, v, m) => {

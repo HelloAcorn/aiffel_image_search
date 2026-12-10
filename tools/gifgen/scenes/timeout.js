@@ -11,8 +11,8 @@ SCENES.timeout = {
     { t:0, n:'1/8', cap:'같은 요청 · 요청 타임아웃만 300초와 3초로 다르게' },
     { t:1.3, n:'2/8', cap:'요청이 들어오면 <span class="k">타이머</span>가 돌기 시작한다' },
     { t:2.2, n:'3/8', cap:'LLM 응답을 기다리는 동안에도 시간은 흐른다' },
-    { t:2.9, a:6, n:'4/8', cap:'답을 만들어지는 대로 조금씩 보낸다 (스트리밍)' },
-    { t:3.0, a:10, n:'5/8', cap:'3초 쪽은 제한 시간이 되자 <span class="k">연결이 끊김</span>' },
+    { t:2.9, a:6, plan:1, n:'4/8', cap:'답이 만들어지는 대로 조금씩 보낸다 (스트리밍)' },
+    { t:3.0, a:10, plan:1, n:'5/8', cap:'3초 쪽은 제한 시간이 되자 <span class="k">연결이 끊김</span>' },
     { t:3.4, a:99, n:'6/8', cap:'300초 쪽은 답을 끝까지 보냄' },
     { t:4.4, a:99, n:'7/8', cap:'답을 보낸 뒤에도 같은 요청 안에서 기억을 저장한다' },
     { t:4.4, a:99, n:'끝', cap:'요청 타임아웃은 <span class="k">요청 전체</span>보다 길게 잡는다' },
@@ -38,13 +38,19 @@ SCENES.timeout = {
       r += `<rect x="${timeout_X(0)}" y="${ty}" width="${timeout_X(5) - timeout_X(0)}" height="${th}" rx="10" fill="#F8F9FB" stroke="#E3E5EA" stroke-width="1.2"/>`;
       timeout_PH.forEach(([name, a, b, kind]) => {
         if (t <= a) return;
-        const e = Math.min(t, b), x0 = timeout_X(a) + 2, w = timeout_X(e) - timeout_X(a) - 4;
-        const running = !cut && F.t < b && F.t > a && !last && F.t < 4.4;
+        // while streaming (frames 4–5) the streaming block shows its whole span, past the 3-second line
+        const whole = F.plan && kind === 'eval' && !cut;
+        const e = whole ? b : Math.min(t, b), x0 = timeout_X(a) + 2, w = timeout_X(e) - timeout_X(a) - 4;
+        const running = (whole || (!cut && F.t < b && F.t > a)) && !last && F.t < 4.4;
         r += node({ x:x0, y:ty, w, h:th, kind, t:w > tw(name, 15) + 40 ? name : w > tw(name.split(' ').pop(), 15) + 40 ? name.split(' ').pop() : '', fs:15, rx:8, st:running ? 'act' : 'n' });
       });
-      if (cut) {  // part that never happened
-        const x0 = timeout_X(lim) + 4, x1 = timeout_X(4.4) - 2;
-        r += node({ x:x0, y:ty, w:x1 - x0, h:th, t:'못 보낸 답 · 기억 저장 안 됨', fs:14, rx:8, ph:1 });
+      if (cut) {  // part that never happened: the rest of the stream (cut off) and the memory save
+        const [, sa, sb] = timeout_PH[2], [, ma, mb] = timeout_PH[3];
+        const c0 = timeout_X(lim) + 4, c1 = timeout_X(sb) - 2;
+        r += `<rect x="${c0}" y="${ty}" width="${c1 - c0}" height="${th}" rx="8" fill="${C.pink}" fill-opacity=".45" stroke="${C.red}" stroke-width="2" stroke-dasharray="5 4"/>`;
+        r += txt((c0 + c1) / 2, ty + th + 16, '끊긴 답', { size:12.5, weight:700, fill:C.red });
+        const m0 = timeout_X(ma) + 2, m1 = timeout_X(mb) - 2;
+        r += node({ x:m0, y:ty, w:m1 - m0, h:th, t:'기억 저장 안 됨', fs:14, rx:8, ph:1 });
       }
       // limit line
       if (lim < 100) {

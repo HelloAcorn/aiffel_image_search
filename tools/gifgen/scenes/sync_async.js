@@ -6,17 +6,15 @@ SCENES.sync_async = {
     const i = 'idle', o = 'on', h = 'hot';
     return [
       { L:{ rq:i, rs:i, llm:'n', k:0, u:'n' }, R:{ rq:i, rc:i, q:i, nt:i, sv:'n', wk:'ghost', k:0, u:'n' },
-        lw:'0초', ls:'아직 요청 전', rw:'0초', rs:'아직 요청 전', n:'1/6', cap:'몇 분 걸리는 LLM 작업 하나를 <span class="k">두 방식</span>으로 처리' },
-      { L:{ rq:h, rs:i, llm:'act', k:1, u:'n' }, R:{ rq:h, rc:i, q:i, nt:i, sv:'act', wk:'ghost', k:0, u:'n' },
-        lw:'대기 중', ls:'응답이 올 때까지 기다림', rw:'대기 중', rs:'접수를 기다림', n:'2/6', cap:'두 쪽 모두 사용자가 <span class="k">요청</span>을 보냄' },
-      { L:{ rq:o, rs:i, llm:'act', k:3, u:'n' }, R:{ rq:o, rc:h, q:i, nt:i, sv:'n', wk:'ghost', k:0, u:'n' },
-        lw:'1분', ls:'화면을 떠나지 못함', rw:'1초', rs:'접수 응답을 받고 화면을 떠남', n:'3/6', cap:'비동기는 <span class="k">접수 응답</span>을 바로 돌려줌' },
-      { L:{ rq:o, rs:i, llm:'act', k:6, u:'n' }, R:{ rq:o, rc:o, q:h, nt:i, sv:'n', wk:'act', k:5, u:'n' },
-        lw:'2분', ls:'연결이 끊기면 결과도 잃음', rw:'1초', rs:'다른 일 하는 중', n:'4/6', cap:'동기는 계속 기다리고, 비동기는 <span class="k">워커가 뒤에서</span> 처리' },
+        lw:'요청 전', ls:'', rw:'요청 전', rs:'', n:'1/5', cap:'몇 분 걸리는 LLM 작업 하나를 <span class="k">두 방식</span>으로 처리' },
+      { L:{ rq:h, rs:i, llm:'act', k:0, u:'n' }, R:{ rq:h, rc:i, q:i, nt:i, sv:'act', wk:'ghost', k:0, u:'n' },
+        lw:'요청 보냄', ls:'응답이 올 때까지 기다리기 시작', rw:'요청 보냄', rs:'서버가 요청을 받음', n:'2/5', cap:'두 쪽 모두 사용자가 <span class="k">요청</span>을 보냄' },
+      { L:{ rq:o, rs:i, llm:'act', k:2, u:'n' }, R:{ rq:o, rc:h, q:h, nt:i, sv:'n', wk:'act', k:2, u:'n' },
+        lw:'대기 중', ls:'화면을 떠나지 못함', rw:'접수 완료', rs:'접수 응답을 받고 화면을 떠남', n:'3/5', cap:'비동기는 <span class="k">접수 응답</span>을 바로 돌려줌, LLM 처리는 같은 속도' },
+      { L:{ rq:o, rs:i, llm:'act', k:5, u:'n' }, R:{ rq:o, rc:o, q:o, nt:i, sv:'n', wk:'act', k:5, u:'n' },
+        lw:'대기 중', ls:'계속 기다림 · 연결이 끊기면 결과도 잃음', rw:'접수 완료', rs:'다른 일 하는 중', n:'4/5', cap:'동기는 사용자가 계속 기다리고, 비동기는 <span class="k">워커가 별도로</span> 처리' },
       { L:{ rq:o, rs:h, llm:'n', k:8, u:'done' }, R:{ rq:o, rc:o, q:o, nt:h, sv:'n', wk:'n', k:8, u:'done' },
-        lw:'3분', ls:'응답을 받고서야 다음 작업', rw:'1초', rs:'알림을 받고 결과 확인', n:'5/6', cap:'동기는 응답으로, 비동기는 <span class="k">완료 알림</span>으로 결과 전달' },
-      { L:{ rq:o, rs:o, llm:'n', k:8, u:'done' }, R:{ rq:o, rc:o, q:o, nt:o, sv:'n', wk:'n', k:8, u:'done' },
-        lw:'3분', ls:'짧은 작업에 맞음 (대화, 짧은 수정)', rw:'1초', rs:'긴 작업에 맞음 (긴 녹음 요약)', n:'끝', cap:'짧으면 동기, 몇 분 걸리면 <span class="k">비동기</span>로 접수하고 알림' },
+        lw:'완료', ls:'응답을 받고서야 다음 작업', rw:'완료', rs:'완료 알림으로 결과 확인', done:1, n:'끝', cap:'동기는 응답으로, 비동기는 <span class="k">완료 알림</span>으로 결과 전달' },
     ];
   })(),
   draw(F) {
@@ -45,9 +43,9 @@ SCENES.sync_async = {
     s += node({ x:920, y:410, w:220, h:80, kind:'llm', t:'워커 · LLM 처리', fs:18, st:R.wk, bar:bl(R.k, R.k === 8) });
 
     // bottom compare
-    s += txt(310, 600, `사용자 대기: <tspan fill="${C.red}" font-weight="900">${F.lw}</tspan>`, { size:21, weight:700, raw:1 });
+    s += txt(310, 600, `사용자 상태: <tspan fill="${F.done ? C.navy : C.red}" font-weight="900">${F.lw}</tspan>`, { size:21, weight:700, raw:1 });
     s += txt(310, 628, F.ls, { size:14.5, fill:C.ink2 });
-    s += txt(890, 600, `사용자 대기: <tspan fill="${C.red}" font-weight="900">${F.rw}</tspan>`, { size:21, weight:700, raw:1 });
+    s += txt(890, 600, `사용자 상태: <tspan fill="${F.done ? C.navy : C.red}" font-weight="900">${F.rw}</tspan>`, { size:21, weight:700, raw:1 });
     s += txt(890, 628, F.rs, { size:14.5, fill:C.ink2 });
     return s;
   },

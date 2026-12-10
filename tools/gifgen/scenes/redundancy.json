@@ -1,5 +1,42 @@
-{"file": "redundancy.gif", "w": 1200, "h": 720, "frames": 6,
- "durations": [2400, 2200, 2400, 2600, 2600, 3500],
- "entry": {"file": "redundancy.gif", "frames": 6, "node": "7-8 로드밸런서로 무중단 배포 구성하기", "title": "이중화 (액티브-스탠바이, 액티브-액티브)",
-  "keywords": ["이중화", "redundancy", "액티브-스탠바이", "액티브 스탠바이", "active-standby", "액티브-액티브", "액티브 액티브", "active-active", "단일 장애점", "SPOF", "single point of failure", "장애 조치", "failover", "페일오버", "예비 서버", "고가용성", "high availability", "HA", "장애 감지", "서버 고장"],
-  "description": "세 구성에서 서버 고장 시 요청 흐름"}}
+{
+ "file": "redundancy.gif",
+ "w": 1200,
+ "h": 720,
+ "frames": 5,
+ "durations": [
+  2400,
+  2200,
+  2400,
+  2600,
+  3500
+ ],
+ "entry": {
+  "file": "redundancy.gif",
+  "frames": 5,
+  "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+  "title": "이중화 (액티브-스탠바이, 액티브-액티브)",
+  "keywords": [
+   "이중화",
+   "redundancy",
+   "액티브-스탠바이",
+   "액티브 스탠바이",
+   "active-standby",
+   "액티브-액티브",
+   "액티브 액티브",
+   "active-active",
+   "단일 장애점",
+   "SPOF",
+   "single point of failure",
+   "장애 조치",
+   "failover",
+   "페일오버",
+   "예비 서버",
+   "고가용성",
+   "high availability",
+   "HA",
+   "장애 감지",
+   "서버 고장"
+  ],
+  "description": "세 구성에서 서버 고장 시 요청 흐름"
+ }
+}

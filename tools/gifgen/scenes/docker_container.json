@@ -1,0 +1,41 @@
+{
+ "file": "docker_container.png",
+ "w": 1200,
+ "h": 700,
+ "frames": 1,
+ "entry": {
+  "file": "docker_container.png",
+  "node": "7-6 Dockerfile로 실행 환경 정하기",
+  "title": "컨테이너 (container)",
+  "keywords": [
+   "컨테이너",
+   "도커 컨테이너",
+   "container",
+   "docker container",
+   "docker run",
+   "실행",
+   "프로세스",
+   "process",
+   "쓰기 레이어",
+   "writable layer",
+   "컨테이너 레이어",
+   "환경변수",
+   "포트",
+   "port",
+   "격리",
+   "isolation",
+   "인스턴스",
+   "instance",
+   "stateless",
+   "휘발",
+   "데이터 사라짐",
+   "실행 환경",
+   "Docker",
+   "도커",
+   "Dockerfile",
+   "도커파일",
+   "Cloud Run"
+  ],
+  "description": "이미지를 실행한 것"
+ }
+}

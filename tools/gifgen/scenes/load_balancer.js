@@ -6,14 +6,12 @@ SCENES.load_balancer = {
   file:'load_balancer.gif', w:1200, h:680, eb:'AIFFEL · Load Balancer',
   title:'<b>로드밸런서</b> · 주소 하나로 받아 서버 여러 대에 나누기', legend:[['io','사용자 요청'],['llm','로드밸런서'],['code','서버']],
   frames:[
-    { go:[], sent:0, cnt:[0,0,0], next:0, n:'1/8', cap:'사용자는 <span class="k">주소 하나</span>만 안다 · 뒤에는 서버 3대' },
-    { go:[[0,0]], sent:0, cnt:[1,0,0], next:1, n:'2/8', cap:'요청 1 → 로드밸런서가 <span class="k">서버 1</span>로 보냄' },
-    { go:[[1,1]], sent:1, cnt:[1,1,0], next:2, n:'3/8', cap:'요청 2 → 다음 차례인 <span class="k">서버 2</span>로' },
-    { go:[[2,2]], sent:2, cnt:[1,1,1], next:0, n:'4/8', cap:'요청 3 → <span class="k">서버 3</span>으로' },
-    { go:[[3,0]], sent:3, cnt:[2,1,1], next:1, n:'5/8', cap:'요청 4 → 다시 서버 1부터 = <span class="k">라운드 로빈</span>' },
-    { go:[], back:[3,0], sent:3, cnt:[2,1,1], next:1, n:'6/8', cap:'서버의 응답은 <span class="k">로드밸런서</span>가 받아 사용자에게 돌려줌' },
-    { go:[[4,1],[5,2]], sent:4, cnt:[2,2,2], next:0, n:'7/8', cap:'요청 5 · 6도 서버 2 · 3으로 <span class="k">차례대로</span>' },
-    { go:[], sent:6, cnt:[2,2,2], next:0, end:1, n:'끝', cap:'<span class="k">로드밸런서</span>: 주소 하나로 받아 서버 여러 대에 고르게 나눔' },
+    { go:[], sent:0, cnt:[0,0,0], next:0, n:'1/6', cap:'사용자는 <span class="k">주소 하나</span>만 안다 · 뒤에는 서버 3대' },
+    { go:[[0,0]], sent:0, cnt:[1,0,0], next:1, n:'2/6', cap:'요청 1 → 로드밸런서가 <span class="k">서버 1</span>로 보냄' },
+    { go:[[1,1]], sent:1, cnt:[1,1,0], next:2, n:'3/6', cap:'요청 2 → 다음 차례인 <span class="k">서버 2</span>로' },
+    { go:[[2,2]], sent:2, cnt:[1,1,1], next:0, n:'4/6', cap:'요청 3 → <span class="k">서버 3</span>으로' },
+    { go:[[3,0]], sent:3, cnt:[2,1,1], next:1, n:'5/6', cap:'요청 4 → 다시 서버 1부터 = <span class="k">라운드 로빈</span>' },
+    { go:[], back:[3,0], sent:3, cnt:[2,1,1], next:1, n:'끝', cap:'서버의 응답은 <span class="k">로드밸런서</span>가 받아 사용자에게 돌려줌' },
   ],
   draw(F) {
     const LX = 470, LW = 260, MY = 362, cy = load_balancer_CY, SY = load_balancer_SY;

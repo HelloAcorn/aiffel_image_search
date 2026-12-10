@@ -65,17 +65,15 @@ SCENES.rolling = {
   file:'rolling_deploy.gif', w:1200, h:720, eb:'AIFFEL · Zero-downtime Deploy',
   title:'<b>롤링 배포</b> · 한 대씩 새 버전으로', legend:[['io','사용자 · 요청'],['llm','로드밸런서'],['code','서버']],
   frames:[
-    { sv:[['v1','on'],['v1','on'],['v1','on'],['v1','on']], p:0, n:'1/8', cap:'서버 4대가 모두 v1으로 요청을 받는다' },
-    { sv:[['v1','out'],['v1','on'],['v1','on'],['v1','on']], p:0, n:'2/8', cap:'서버 A를 로드밸런서에서 빼고 <span class="k">v2로 교체</span>한다' },
-    { sv:[['v2','hot'],['v1','on'],['v1','on'],['v1','on']], p:25, n:'3/8', cap:'A가 v2로 돌아와 다시 요청을 받는다' },
-    { sv:[['v2','on'],['v1','out'],['v1','on'],['v1','on']], p:33, n:'4/8', cap:'다음은 서버 B 차례 · 나머지 3대가 요청을 나눠 받는다' },
-    { sv:[['v2','on'],['v2','hot'],['v1','on'],['v1','on']], p:50, n:'5/8', cap:'B도 v2로 · 이 동안은 <span class="k">v1과 v2가 함께</span> 응답한다' },
-    { sv:[['v2','on'],['v2','on'],['v2','hot'],['v1','on']], p:75, n:'6/8', cap:'C도 같은 순서로 빼고, 바꾸고, 다시 넣는다' },
-    { sv:[['v2','on'],['v2','on'],['v2','on'],['v2','hot']], p:100, n:'7/8', cap:'마지막 D까지 바꾸면 v2 100%' },
-    { sv:[['v2','on'],['v2','on'],['v2','on'],['v2','on']], p:100, note:'서버를 더 두지 않아도 됨 · 바꾸는 동안 두 버전이 섞임', n:'끝', cap:'롤링 배포: 서버를 <span class="k">한 대씩</span> 새 버전으로 바꾼다' },
+    { sv:[['v1','on'],['v1','on']], p:0, n:'1/6', cap:'서버 2대가 모두 v1으로 요청을 받는다' },
+    { sv:[['v1','out'],['v1','on']], p:0, n:'2/6', cap:'서버 A를 로드밸런서에서 빼고 <span class="k">v2로 교체</span> · 그동안 B가 모두 받는다' },
+    { sv:[['v2','hot'],['v1','on']], p:50, n:'3/6', cap:'A가 v2로 돌아온다 · 이 동안은 <span class="k">v1과 v2가 함께</span> 응답한다' },
+    { sv:[['v2','on'],['v1','out']], p:100, n:'4/6', cap:'다음은 서버 B 차례 · 그동안 <span class="k">A가 모두</span> 받는다' },
+    { sv:[['v2','on'],['v2','hot']], p:100, n:'5/6', cap:'B까지 v2로 돌아오면 <span class="k">v2 100%</span>' },
+    { sv:[['v2','on'],['v2','on']], p:100, note:'서버를 더 두지 않아도 됨 · 바꾸는 동안 두 버전이 섞임', n:'끝', cap:'롤링 배포: 서버를 <span class="k">한 대씩</span> 새 버전으로 바꾼다' },
   ],
   draw(F) {
-    return rolling_lay({ servers:F.sv.map(([v, m], i) => rolling_sv('서버 ' + 'ABCD'[i], v, m)), ratio:F.p, note:F.note,
-      lbSub:'서버 4대에 나눔' });
+    return rolling_lay({ servers:[null, ...F.sv.map(([v, m], i) => rolling_sv('서버 ' + 'AB'[i], v, m)), null], ratio:F.p, note:F.note,
+      lbSub:'서버 2대에 나눔' });
   },
 };

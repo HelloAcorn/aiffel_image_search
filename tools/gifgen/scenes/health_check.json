@@ -2,20 +2,16 @@
  "file": "health_check.gif",
  "w": 1200,
  "h": 720,
- "frames": 8,
+ "frames": 4,
  "durations": [
-  1500,
-  1500,
-  1500,
-  1500,
-  1500,
-  1500,
-  1500,
-  3000
+  1800,
+  1800,
+  1800,
+  3500
  ],
  "entry": {
   "file": "health_check.gif",
-  "frames": 8,
+  "frames": 4,
   "node": "7-8 로드밸런서로 무중단 배포 구성하기",
   "title": "헬스체크",
   "keywords": [
@@ -28,9 +24,7 @@
    "load balancer",
    "장애 서버 제외",
    "무중단 배포",
-   "zero-downtime deployment",
-   "준비 확인",
-   "readiness"
+   "zero-downtime deployment"
   ],
   "description": "정상인 서버에만 요청을 보내는 확인"
  }

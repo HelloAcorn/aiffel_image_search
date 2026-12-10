@@ -16,12 +16,11 @@ SCENES.redundancy = {
   file:'redundancy.gif', w:1200, h:720, eb:'AIFFEL · Redundancy',
   title:'<b>이중화</b> · 서버 하나가 고장 나면 요청은 어디로', legend:[['io','사용자'],['code','서버']],
   frames:[
-    { f:0, n:'1/6', cap:'같은 서비스를 <span class="k">세 가지 구성</span>으로 운영' },
-    { f:1, n:'2/6', cap:'각 구성에서 서버 하나가 <span class="k">고장</span>' },
-    { f:1, a:1, n:'3/6', cap:'서버 한 대: 요청을 받을 곳이 없어 <span class="k">서비스 중단</span>' },
-    { f:1, a:1, b:1, n:'4/6', cap:'액티브-스탠바이: 고장을 감지하고 <span class="k">예비 서버</span>가 넘겨받음' },
-    { f:1, a:1, b:1, c:1, n:'5/6', cap:'액티브-액티브: 남은 서버들이 <span class="k">몫을 나눠</span> 맡음' },
-    { f:1, a:1, b:2, c:2, n:'끝', cap:'같은 일을 하는 서버를 하나 더 두기 = <span class="k">이중화</span>' },
+    { f:0, n:'1/5', cap:'같은 서비스를 <span class="k">세 가지 구성</span>으로 운영' },
+    { f:1, n:'2/5', cap:'각 구성에서 서버 하나가 <span class="k">고장</span>' },
+    { f:1, a:1, n:'3/5', cap:'서버 한 대: 요청을 받을 곳이 없어 <span class="k">서비스 중단</span>' },
+    { f:1, a:1, b:1, n:'4/5', cap:'액티브-스탠바이: 고장을 감지하고 <span class="k">예비 서버</span>가 넘겨받음' },
+    { f:1, a:1, b:1, c:1, n:'끝', cap:'액티브-액티브: 남은 서버들이 <span class="k">몫을 나눠</span> 맡음' },
   ],
   draw(F) {
     const P = [40, 420, 800], UY = 380;

@@ -451,31 +451,33 @@ SCENES.rag = {
 /* ---------- Expo 구조 (정지 이미지 1장) ---------- */
 SCENES.expo = {
   file:'expo_structure.png', w:1200, h:720, eb:'AIFFEL · Expo',
-  title:'<b>Expo</b> · 구조', legend:[],
+  title:'<b>Expo</b>란?', legend:[['llm','내가 만드는 것'],['code','Expo가 해 주는 것']],
   frames:[
-    { n:'', cap:'노트북에서 앱을 다운시키는 서버를 열어서 <span class="k">Expo Go</span> 앱을 통해 다운받아서 사용한다' },
+    { n:'', cap:'Expo = <span class="k">React Native</span> 앱을 만들고, 폰에서 바로 실행하고, 빌드까지 해 주는 도구' },
   ],
   draw() {
     const T = 176, H = 432;
-    let s = txt(40, 146, '코드는 노트북에, 실행은 폰의 Expo Go 안에서', { size:17, weight:500, fill:C.ink2, anchor:'start' });
-    const panel = (x, t) => `<rect x="${x}" y="${T}" width="460" height="${H}" rx="14" fill="rgba(255,255,255,.78)" stroke="#E3E5EA" stroke-width="1.5" filter="url(#sh)"/>` +
-      txt(x + 26, T + 38, t, { size:20, weight:700, anchor:'start' });
-    s += panel(60, '노트북') + panel(680, '폰');
-    // Expo Go frame inside the phone
-    s += `<rect x="704" y="${T + 60}" width="412" height="${H - 92}" rx="12" fill="#FFF8F8" stroke="${C.pinkbd}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-    s += txt(728, T + 94, 'Expo Go', { size:19, weight:700, fam:LAT, fill:C.red, anchor:'start' });
-    // edges: code → server, server ⇢ app (same Wi-Fi, QR)
+    let s = txt(40, 146, 'JavaScript 코드 하나로 iPhone · Android 앱을 같이 만든다', { size:17, weight:500, fill:C.ink2, anchor:'start' });
+    const panel = (x, w, t, hl) => `<rect x="${x}" y="${T}" width="${w}" height="${H}" rx="14" fill="${hl ? '#FFF8F8' : 'rgba(255,255,255,.78)'}" stroke="${hl ? C.pinkbd : '#E3E5EA'}" stroke-width="1.5" ${hl ? 'stroke-dasharray="6 4"' : 'filter="url(#sh)"'}/>` +
+      txt(x + 24, T + 38, t, { size:20, weight:700, fam:LAT, fill:hl ? C.red : C.ink, anchor:'start' });
+    s += panel(40, 300, '① 내 코드') + panel(410, 380, '② Expo', 1) + panel(860, 300, '③ 폰');
+    // arrows between columns
     s += edges([
-      { p:[[290, T + 166], [290, T + 290]], st:'on', arrow:false },
-      { p:[[480, T + 338], [600, T + 338], [600, T + 172], [728, T + 172]], st:'hot', dash:1 },
+      { p:[[340, T + 216], [410, T + 216]], st:'on' },
+      { p:[[790, T + 150], [860, T + 150]], st:'hot', dash:1 },
+      { p:[[790, T + 344], [860, T + 344]], st:'on' },
     ]);
-    s += txt(600, T + 382, 'QR코드로', { size:16, weight:700, fill:C.red, halo:true });
-    s += txt(600, T + 406, '다운로드', { size:16, weight:700, fill:C.red, halo:true });
-    const box = { w:380, h:96, fs:22, subSize:16 };
-    s += node({ ...box, x:100, y:T + 70, kind:'llm', t:'내 앱 코드', sub:'화면 · 기능' });
-    s += node({ ...box, x:100, y:T + 290, kind:'code', t:'Expo 서버', sub:'npx expo start', subMono:1 });
-    s += node({ ...box, w:364, x:728, y:T + 124, kind:'llm', t:'내 앱', sub:'노트북에서 앱 코드를 받아서 실행' });
-    s += node({ ...box, w:364, x:728, y:T + 268, kind:'code', t:'기본 기능', sub:'카메라 · 저장 등 내장' });
+    s += txt(825, T + 134, 'QR', { size:14, weight:700, fam:LAT, fill:C.red, halo:true });
+    const box = { w:252, h:96, fs:20, subSize:14.5 };
+    s += node({ ...box, x:64, y:T + 70, kind:'llm', t:'화면 · 기능 코드', sub:'React Native (JS)' });
+    s += node({ ...box, x:64, y:T + 200, kind:'llm', t:'App.js', sub:'파일 하나에서 시작', subMono:0 });
+    s += txt(190, T + 352, '코드는 한 벌만 작성', { size:15, weight:700, fill:C.ink2 });
+    const ex = { w:332, h:96, fs:20, subSize:14.5 };
+    s += node({ ...ex, x:434, y:T + 66, kind:'code', t:'개발 서버', sub:'npx expo start', subMono:1 });
+    s += node({ ...ex, x:434, y:T + 182, kind:'code', t:'기본 기능 모음 (SDK)', sub:'카메라 · 위치 · 알림 · 저장' });
+    s += node({ ...ex, x:434, y:T + 298, kind:'code', t:'앱 빌드', sub:'eas build → 설치 파일', subMono:0 });
+    s += node({ ...box, w:252, x:884, y:T + 102, kind:'code', t:'Expo Go', sub:'개발 중 바로 실행' });
+    s += node({ ...box, w:252, x:884, y:T + 296, kind:'llm', t:'iOS · Android 앱', sub:'스토어 출시용' });
     return s;
   },
 };

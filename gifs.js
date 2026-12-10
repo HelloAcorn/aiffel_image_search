@@ -66,26 +66,19 @@ window.GIFS = [
     "description": "흐름을 누가 정하는지 비교"
   },
   {
-    "file": "newsletter_agent.png",
-    "node": ["6-2 뉴스레터 에이전트", "6-3 나만의 뉴스레터 에이전트 구축하기"],
-    "title": "뉴스레터 에이전트 예시",
-    "keywords": ["뉴스레터", "newsletter", "뉴스레터 에이전트", "newsletter agent", "직렬", "한 줄", "순차", "수집", "collect", "선별", "select", "요약", "draft", "검수", "verify", "발행", "publish", "디스코드", "discord", "AI 소식", "articles", "picked", "drafts", "verified", "message", "State", "LangGraph", "실습", "6-2", "6-3"],
-    "description": "뉴스레터 에이전트의 노드 흐름"
-  },
-  {
     "file": "expo_structure.png",
     "node": ["7-13 Expo로 휴대폰 앱 만들기", "7-14 Expo 앱 빌드하고 출시 준비하기"],
-    "title": "Expo 구조",
-    "keywords": ["Expo", "엑스포", "Expo Go", "엑스포 고", "Expo 서버", "npx expo start", "QR", "QR코드", "다운로드", "노트북", "폰", "휴대폰", "모바일", "앱", "모바일 앱", "React Native", "리액트 네이티브", "카메라", "기본 기능", "개발 서버", "mobile app", "7-13", "7-14", "빌드", "출시"],
-    "description": "Expo 앱이 폰에서 실행되는 구조"
+    "title": "Expo란?",
+    "keywords": ["Expo", "엑스포", "Expo Go", "엑스포 고", "Expo 서버", "npx expo start", "QR", "QR코드", "다운로드", "노트북", "폰", "휴대폰", "모바일", "앱", "모바일 앱", "React Native", "리액트 네이티브", "Expo란", "SDK", "EAS", "eas build", "iOS", "Android", "App.js", "카메라", "기본 기능", "개발 서버", "mobile app", "7-13", "7-14", "빌드", "출시"],
+    "description": "React Native 앱 개발 도구"
   },
   {
     "file": "tls_handshake.gif",
     "frames": 7,
     "node": "2-5 네트워크와 배포",
-    "title": "TLS 핸드셰이크 예시",
+    "title": "TLS 핸드셰이크",
     "keywords": ["TLS", "TLS 1.3", "TLS 핸드셰이크", "핸드셰이크", "핸드쉐이크", "handshake", "TLS handshake", "HTTPS", "SSL", "SSL/TLS", "암호화", "암호화 통신", "보안 연결", "자물쇠", "인증서", "certificate", "CertificateVerify", "인증기관", "CA", "ClientHello", "ServerHello", "Finished", "Application Data", "공개키", "개인키", "세션 키", "대칭키", "키 교환", "공유 키", "ECDHE", "Diffie-Hellman", "1-RTT", "RTT", "왕복", "TLS 1.2", "443", "네트워크", "배포", "도메인", "브라우저", "서버", "network"],
-    "description": "HTTPS 연결이 암호화되기까지의 흐름"
+    "description": "암호 방식과 세션 키를 맞추는 과정"
   },
   {
     "file": "react_loop.gif",

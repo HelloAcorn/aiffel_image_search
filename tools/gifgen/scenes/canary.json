@@ -1,0 +1,39 @@
+{
+ "file": "canary_deploy.gif",
+ "w": 1200,
+ "h": 720,
+ "frames": 7,
+ "durations": [
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  3000
+ ],
+ "entry": {
+  "file": "canary_deploy.gif",
+  "frames": 7,
+  "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+  "title": "카나리 배포",
+  "keywords": [
+   "카나리 배포",
+   "카나리",
+   "canary",
+   "canary deployment",
+   "canary release",
+   "무중단 배포",
+   "zero-downtime deployment",
+   "배포 전략",
+   "트래픽 비율",
+   "가중치",
+   "weighted",
+   "점진적 배포",
+   "롤백",
+   "rollback",
+   "로드밸런서"
+  ],
+  "description": "일부 요청부터 새 버전으로 보내는 배포"
+ }
+}

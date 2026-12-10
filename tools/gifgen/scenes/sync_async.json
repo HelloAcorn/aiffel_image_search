@@ -1,0 +1,6 @@
+{"file": "sync_vs_async.gif", "w": 1200, "h": 784, "frames": 6,
+ "durations": [1800, 1600, 2000, 2000, 2000, 3000],
+ "entry": {"file": "sync_vs_async.gif", "frames": 6, "node": "7-1 AI 기능을 서비스로 설계하기",
+  "title": "동기 vs 비동기",
+  "keywords": ["동기", "비동기", "동기 처리", "비동기 처리", "동기 vs 비동기", "sync", "async", "synchronous", "asynchronous", "처리 방식", "작업 큐", "job queue", "task queue", "워커", "worker", "접수 응답", "완료 알림", "notification", "대기 시간", "latency", "백그라운드 작업", "background job", "LLM 서비스 설계", "AI 서비스"],
+  "description": "동기와 비동기 처리 방식 비교"}}

@@ -9,7 +9,7 @@ Frame timings come from durations.json (per-frame delays in ms); a GIF missing t
 gets 1500 ms per frame and 3000 ms on the last one.
 Style rules and the checklist for adding a scene: see CLAUDE.md in this folder.
 """
-import json, os, subprocess, sys, pathlib
+import json, os, shutil, subprocess, sys, pathlib, tempfile
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -25,15 +25,25 @@ SCENES = {  # id: (gif file, size, frame count)
     "wva": ("workflow_vs_agent.gif", (1200, 784), 8),
     "expo": ("expo_structure.png", (1200, 720), 1),  # a .png file name = one still image
 }
+# Scenes kept in their own files: scenes/<id>.js (the SCENES.<id> definition) + scenes/<id>.json
+# {"file", "w", "h", "frames", optional "durations"}. These can be added without touching the files above.
+EXTRA_DUR = {}
+for meta in sorted((HERE / "scenes").glob("*.json")):
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    SCENES[meta.stem] = (m["file"], (m["w"], m["h"]), m["frames"])
+    if m.get("durations"):
+        EXTRA_DUR[m["file"]] = {"durations": m["durations"]}
 
 
 def shoot(sid, i, size, outdir):
     png = outdir / f"{sid}_{i:02d}.png"
     url = (HERE / "gen.html").as_uri() + f"#{sid}/{i}"
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+    prof = tempfile.mkdtemp(prefix="gifgen-chrome-")  # own profile so several builds can run at once
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}",
                     "--force-device-scale-factor=1", f"--window-size={size[0]},{size[1]}",
                     "--virtual-time-budget=4000", f"--screenshot={png}", url],
                    check=True, capture_output=True)
+    shutil.rmtree(prof, ignore_errors=True)
     im = Image.open(png).convert("RGB")
     if im.size != size:
         im = im.crop((0, 0, *size))
@@ -50,6 +60,7 @@ def main():
     args = [a for a in args if not a.startswith("--")]
     ids = args or list(SCENES)
     dur = json.loads((HERE / "durations.json").read_text(encoding="utf-8"))
+    dur.update(EXTRA_DUR)
     fdir = HERE / "_frames"; fdir.mkdir(exist_ok=True); out.mkdir(parents=True, exist_ok=True)
     for sid in ids:
         name, size, n = SCENES[sid]

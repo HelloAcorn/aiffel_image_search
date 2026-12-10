@@ -1,0 +1,4 @@
+{"file": "tag_vs_digest.png", "w": 1200, "h": 760, "frames": 1,
+ "entry": {"file": "tag_vs_digest.png", "node": "7-7 한 번 만든 이미지로 배포하기", "title": "태그 vs 다이제스트",
+  "keywords": ["태그", "다이제스트", "tag", "digest", "sha256", "이미지 태그", "image tag", "latest", "커밋 SHA", "commit SHA", "이미지 이름", "image name", "Artifact Registry", "아티팩트 레지스트리", "레지스트리", "registry", "저장소", "repository", "docker push", "Docker", "Cloud Run", "리비전", "이미지 승격"],
+  "description": "이미지 이름 구조와 태그·다이제스트 차이"}}

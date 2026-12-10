@@ -1,0 +1,5 @@
+{"file": "tool_calling.gif", "w": 1200, "h": 784, "frames": 9,
+ "durations": [1800, 1500, 1700, 2000, 1800, 1600, 1700, 1600, 3400],
+ "entry": {"file": "tool_calling.gif", "frames": 9, "node": "6-4 고객 응대 에이전트", "title": "도구 호출 (tool calling)",
+  "keywords": ["도구 호출", "tool calling", "tool call", "tool_call", "tool_calls", "function calling", "함수 호출", "펑션 콜링", "도구 명세", "tool schema", "bind_tools", "@tool", "ToolMessage", "ToolNode", "도구 실행", "시퀀스", "sequence diagram", "모델과 코드", "recursion_limit", "에이전트", "agent", "고객 응대", "LangChain", "LangGraph"],
+  "description": "모델과 코드의 도구 호출 순서"}}

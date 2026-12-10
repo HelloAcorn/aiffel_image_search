@@ -86,5 +86,169 @@ window.GIFS = [
     "title": "TLS 핸드셰이크 예시",
     "keywords": ["TLS", "TLS 1.3", "TLS 핸드셰이크", "핸드셰이크", "핸드쉐이크", "handshake", "TLS handshake", "HTTPS", "SSL", "SSL/TLS", "암호화", "암호화 통신", "보안 연결", "자물쇠", "인증서", "certificate", "CertificateVerify", "인증기관", "CA", "ClientHello", "ServerHello", "Finished", "Application Data", "공개키", "개인키", "세션 키", "대칭키", "키 교환", "공유 키", "ECDHE", "Diffie-Hellman", "1-RTT", "RTT", "왕복", "TLS 1.2", "443", "네트워크", "배포", "도메인", "브라우저", "서버", "network"],
     "description": "HTTPS 연결이 암호화되기까지의 흐름"
+  },
+  {
+    "file": "react_loop.gif",
+    "frames": 8,
+    "node": "6-1 LangGraph",
+    "title": "ReAct (도구 사용 루프)",
+    "keywords": ["ReAct", "리액트", "Reasoning and Acting", "추론 행동", "도구 사용 루프", "tool loop", "agent loop", "에이전트 루프", "agent", "tools", "ToolNode", "tools_condition", "tool_calls", "도구 호출", "tool calling", "create_agent", "조건부 엣지", "conditional edge", "END", "LangGraph", "랭그래프", "에이전트"],
+    "description": "agent와 tools를 오가는 도구 루프"
+  },
+  {
+    "file": "reducer_merge.gif",
+    "frames": 7,
+    "node": "6-1 LangGraph",
+    "title": "리듀서 (reducer)",
+    "keywords": ["리듀서", "reducer", "Annotated", "operator.add", "병합", "merge", "State 병합", "상태 병합", "InvalidUpdateError", "슈퍼스텝", "super-step", "스텝", "병렬 실행", "병렬화", "parallelization", "팬아웃", "fan-out", "팬인", "fan-in", "덮어쓰기", "overwrite", "add_messages", "MessagesState", "LangGraph", "랭그래프", "State"],
+    "description": "같은 키 동시 쓰기와 리듀서 병합"
+  },
+  {
+    "file": "augmented_llm.png",
+    "node": "6-1 LangGraph",
+    "title": "증강된 LLM (augmented LLM)",
+    "keywords": ["증강된 LLM", "augmented LLM", "증강 LLM", "LLM 증강", "augmentation", "검색", "retrieval", "RAG", "도구", "tools", "tool use", "도구 사용", "메모리", "memory", "에이전트 구성 요소", "에이전트 최소 단위", "building block", "Building Effective Agents", "Anthropic", "에이전트", "agent", "LangGraph"],
+    "description": "검색·도구·메모리를 붙인 LLM 구조"
+  },
+  {
+    "file": "tool_calling.gif",
+    "frames": 9,
+    "node": "6-4 고객 응대 에이전트",
+    "title": "도구 호출 (tool calling)",
+    "keywords": ["도구 호출", "tool calling", "tool call", "tool_call", "tool_calls", "function calling", "함수 호출", "펑션 콜링", "도구 명세", "tool schema", "bind_tools", "@tool", "ToolMessage", "ToolNode", "도구 실행", "시퀀스", "sequence diagram", "모델과 코드", "recursion_limit", "에이전트", "agent", "고객 응대", "LangChain", "LangGraph"],
+    "description": "모델과 코드의 도구 호출 순서"
+  },
+  {
+    "file": "confusion_matrix.gif",
+    "frames": 6,
+    "node": "6-4 고객 응대 에이전트",
+    "title": "혼동 행렬 (confusion matrix)",
+    "keywords": ["혼동 행렬", "혼동행렬", "confusion matrix", "오차 행렬", "분류 평가", "라우터 평가", "라우팅", "재현율", "recall", "정밀도", "precision", "정확도", "accuracy", "F1", "macro F1", "대각선", "오분류", "misclassification", "classification_report", "scikit-learn", "sklearn", "평가 지표", "evaluation", "metrics", "고객 응대 에이전트"],
+    "description": "혼동 행렬을 행과 열로 읽는 법"
+  },
+  {
+    "file": "guardrail.gif",
+    "frames": 9,
+    "node": "6-4 고객 응대 에이전트",
+    "title": "가드레일 (guardrail)",
+    "keywords": ["가드레일", "guardrail", "guardrails", "출처 검사", "숫자 출처", "출처 역추적", "환각", "hallucination", "할루시네이션", "검증", "validation", "답변 검사", "출력 검사", "output check", "조회 결과", "도구 호출", "tool call", "재생성", "regenerate", "상담원 이관", "escalation", "에스컬레이션", "PASS", "FAIL", "고객 응대 에이전트", "안전장치"],
+    "description": "답변 속 숫자의 출처를 검사하는 흐름"
+  },
+  {
+    "file": "human_in_the_loop.gif",
+    "frames": 7,
+    "node": ["6-9 사람이 승인하는 에이전트", "7-1 AI 기능을 서비스로 설계하기"],
+    "title": "Human in the loop",
+    "keywords": ["Human in the loop", "human-in-the-loop", "HITL", "휴먼 인 더 루프", "사람 승인", "사람이 승인", "승인", "approval", "반려", "거절", "reject", "interrupt", "resume", "Command", "체크포인터", "checkpointer", "thread_id", "멈춤 기준", "위험한 건", "자동화", "LangGraph", "AI 오류 대응", "환불", "에이전트"],
+    "description": "위험한 건만 사람이 승인하는 흐름"
+  },
+  {
+    "file": "sync_vs_async.gif",
+    "frames": 6,
+    "node": "7-1 AI 기능을 서비스로 설계하기",
+    "title": "동기 vs 비동기",
+    "keywords": ["동기", "비동기", "동기 처리", "비동기 처리", "동기 vs 비동기", "sync", "async", "synchronous", "asynchronous", "처리 방식", "작업 큐", "job queue", "task queue", "워커", "worker", "접수 응답", "완료 알림", "notification", "대기 시간", "latency", "백그라운드 작업", "background job", "LLM 서비스 설계", "AI 서비스"],
+    "description": "동기와 비동기 처리 방식 비교"
+  },
+  {
+    "file": "secret_vs_env.png",
+    "node": "7-2 Google Cloud에 처음 배포하기",
+    "title": "Secret Manager vs 환경변수",
+    "keywords": ["Secret Manager", "시크릿 매니저", "시크릿", "secret", "환경변수", "환경 변수", "environment variable", "env", "API 키", "API key", "키 보관", "키 노출", "LLM_API_KEY", "Cloud Run", "리비전", "revision", "서비스 계정", "service account", "키 로테이션", "key rotation", "보안", "Google Cloud", "배포"],
+    "description": "키 값이 남는 곳 비교"
+  },
+  {
+    "file": "request_timeout.gif",
+    "frames": 8,
+    "node": "7-3 Cloud Run에서 AI 서비스 운영하기",
+    "title": "요청 타임아웃 (request timeout)",
+    "keywords": ["요청 타임아웃", "타임아웃", "request timeout", "timeout", "time out", "제한 시간", "연결 끊김", "504", "Gateway Timeout", "스트리밍", "streaming", "응답 지연", "LLM 응답 대기", "Cloud Run", "--timeout", "gcloud run services update", "잘린 답", "운영"],
+    "description": "제한 시간을 넘으면 끊기는 요청"
+  },
+  {
+    "file": "cicd.gif",
+    "frames": 9,
+    "node": "7-4 GitHub Actions로 자동 배포하기",
+    "title": "CI/CD",
+    "keywords": ["CI/CD", "CI", "CD", "지속적 통합", "지속적 배포", "continuous integration", "continuous deployment", "continuous delivery", "자동 배포", "배포 자동화", "GitHub Actions", "깃허브 액션", "러너", "runner", "git push", "푸시", "머지", "merge", "PR", "빌드", "build", "테스트", "test", "배포", "deploy", "파이프라인", "pipeline", "클라우드", "Cloud Run", "워크플로"],
+    "description": "push부터 배포까지 일어나는 곳"
+  },
+  {
+    "file": "github_actions_workflow.gif",
+    "frames": 9,
+    "node": "7-4 GitHub Actions로 자동 배포하기",
+    "title": "GitHub Actions 워크플로",
+    "keywords": ["GitHub Actions", "깃허브 액션", "워크플로", "workflow", "yml", "yaml", "deploy.yml", ".github/workflows", "on: push", "트리거", "trigger", "jobs", "job", "runs-on", "ubuntu-latest", "러너", "runner", "steps", "step", "uses", "run", "actions/checkout", "checkout", "setup-python", "pytest", "CI/CD", "CI", "CD", "자동 배포"],
+    "description": "yml 한 줄이 러너에서 하는 일"
+  },
+  {
+    "file": "image_vs_container.png",
+    "node": "7-6 Dockerfile로 실행 환경 정하기",
+    "title": "이미지 vs 컨테이너",
+    "keywords": ["이미지", "컨테이너", "image", "container", "Docker", "도커", "docker run", "Dockerfile", "도커파일", "Docker 이미지", "컨테이너 이미지", "인스턴스", "instance", "리비전", "revision", "Cloud Run", "실행 환경", "프로세스", "설계도", "틀"],
+    "description": "이미지 하나와 컨테이너 여러 개"
+  },
+  {
+    "file": "tag_vs_digest.png",
+    "node": "7-7 한 번 만든 이미지로 배포하기",
+    "title": "태그 vs 다이제스트",
+    "keywords": ["태그", "다이제스트", "tag", "digest", "sha256", "이미지 태그", "image tag", "latest", "커밋 SHA", "commit SHA", "이미지 이름", "image name", "Artifact Registry", "아티팩트 레지스트리", "레지스트리", "registry", "저장소", "repository", "docker push", "Docker", "Cloud Run", "리비전", "이미지 승격"],
+    "description": "이미지 이름 구조와 태그·다이제스트 차이"
+  },
+  {
+    "file": "redundancy.gif",
+    "frames": 6,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "이중화 (액티브-스탠바이, 액티브-액티브)",
+    "keywords": ["이중화", "redundancy", "액티브-스탠바이", "액티브 스탠바이", "active-standby", "액티브-액티브", "액티브 액티브", "active-active", "단일 장애점", "SPOF", "single point of failure", "장애 조치", "failover", "페일오버", "예비 서버", "고가용성", "high availability", "HA", "장애 감지", "서버 고장"],
+    "description": "세 구성에서 서버 고장 시 요청 흐름"
+  },
+  {
+    "file": "load_balancer.gif",
+    "frames": 8,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "로드밸런서 (load balancer)",
+    "keywords": ["로드밸런서", "로드 밸런서", "load balancer", "LB", "로드밸런싱", "load balancing", "부하 분산", "트래픽 분산", "라운드 로빈", "round robin", "서버 여러 대", "스케일 아웃", "scale out", "수평 확장", "리버스 프록시", "reverse proxy", "요청 분배", "무중단 배포", "고가용성"],
+    "description": "요청을 서버 여러 대에 나누는 흐름"
+  },
+  {
+    "file": "health_check.gif",
+    "frames": 8,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "헬스체크",
+    "keywords": ["헬스체크", "health check", "/health", "능동 헬스체크", "active health check", "로드밸런서", "load balancer", "장애 서버 제외", "무중단 배포", "zero-downtime deployment", "준비 확인", "readiness"],
+    "description": "정상인 서버에만 요청을 보내는 확인"
+  },
+  {
+    "file": "rolling_deploy.gif",
+    "frames": 8,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "롤링 배포",
+    "keywords": ["롤링 배포", "롤링 업데이트", "rolling", "rolling update", "rolling deployment", "무중단 배포", "zero-downtime deployment", "배포 전략", "로드밸런서", "load balancer", "한 대씩 교체", "v1 v2", "새 버전", "점진 배포"],
+    "description": "서버를 한 대씩 바꾸는 배포 방식"
+  },
+  {
+    "file": "bluegreen_deploy.gif",
+    "frames": 7,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "블루그린 배포",
+    "keywords": ["블루그린 배포", "블루그린", "blue-green", "blue green deployment", "무중단 배포", "zero-downtime deployment", "배포 전략", "롤백", "rollback", "트래픽 전환", "Nginx upstream", "로드밸런서", "load balancer"],
+    "description": "두 벌을 두고 한 번에 바꾸는 배포"
+  },
+  {
+    "file": "canary_deploy.gif",
+    "frames": 7,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "카나리 배포",
+    "keywords": ["카나리 배포", "카나리", "canary", "canary deployment", "canary release", "무중단 배포", "zero-downtime deployment", "배포 전략", "트래픽 비율", "가중치", "weighted", "점진적 배포", "롤백", "rollback", "로드밸런서"],
+    "description": "일부 요청부터 새 버전으로 보내는 배포"
+  },
+  {
+    "file": "graceful_shutdown.gif",
+    "frames": 7,
+    "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+    "title": "그레이스풀 셧다운",
+    "keywords": ["그레이스풀 셧다운", "graceful shutdown", "SIGTERM", "종료 신호", "드레이닝", "draining", "처리 중인 요청", "무중단 배포", "zero-downtime deployment", "연결 끊김", "로드밸런서"],
+    "description": "하던 요청을 마친 뒤 끄는 종료"
   }
 ];

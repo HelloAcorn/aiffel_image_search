@@ -1,0 +1,6 @@
+{"file": "human_in_the_loop.gif", "w": 1200, "h": 780, "frames": 7,
+ "durations": [1800, 2000, 2200, 2000, 2200, 2200, 3000],
+ "entry": {"file": "human_in_the_loop.gif", "frames": 7, "node": ["6-9 사람이 승인하는 에이전트", "7-1 AI 기능을 서비스로 설계하기"],
+  "title": "Human in the loop",
+  "keywords": ["Human in the loop", "human-in-the-loop", "HITL", "휴먼 인 더 루프", "사람 승인", "사람이 승인", "승인", "approval", "반려", "거절", "reject", "interrupt", "resume", "Command", "체크포인터", "checkpointer", "thread_id", "멈춤 기준", "위험한 건", "자동화", "LangGraph", "AI 오류 대응", "환불", "에이전트"],
+  "description": "위험한 건만 사람이 승인하는 흐름"}}

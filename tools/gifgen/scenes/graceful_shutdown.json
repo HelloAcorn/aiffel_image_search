@@ -1,0 +1,35 @@
+{
+ "file": "graceful_shutdown.gif",
+ "w": 1200,
+ "h": 720,
+ "frames": 7,
+ "durations": [
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  3000
+ ],
+ "entry": {
+  "file": "graceful_shutdown.gif",
+  "frames": 7,
+  "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+  "title": "그레이스풀 셧다운",
+  "keywords": [
+   "그레이스풀 셧다운",
+   "graceful shutdown",
+   "SIGTERM",
+   "종료 신호",
+   "드레이닝",
+   "draining",
+   "처리 중인 요청",
+   "무중단 배포",
+   "zero-downtime deployment",
+   "연결 끊김",
+   "로드밸런서"
+  ],
+  "description": "하던 요청을 마친 뒤 끄는 종료"
+ }
+}

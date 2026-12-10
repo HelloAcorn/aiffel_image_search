@@ -1,0 +1,5 @@
+{"file": "cicd.gif", "w": 1200, "h": 720, "frames": 9,
+ "durations": [2200, 2200, 2000, 2200, 2200, 2000, 2200, 2200, 3500],
+ "entry": {"file": "cicd.gif", "frames": 9, "node": "7-4 GitHub Actions로 자동 배포하기", "title": "CI/CD",
+  "keywords": ["CI/CD", "CI", "CD", "지속적 통합", "지속적 배포", "continuous integration", "continuous deployment", "continuous delivery", "자동 배포", "배포 자동화", "GitHub Actions", "깃허브 액션", "러너", "runner", "git push", "푸시", "머지", "merge", "PR", "빌드", "build", "테스트", "test", "배포", "deploy", "파이프라인", "pipeline", "클라우드", "Cloud Run", "워크플로"],
+  "description": "push부터 배포까지 일어나는 곳"}}

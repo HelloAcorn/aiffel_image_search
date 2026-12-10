@@ -5,6 +5,7 @@ Every GIF in this repo is made with this tool, in this style. Do not go back to 
 ## How it works
 - `gen.html#<scene>/<frame>` draws one frame. It loads the fonts first and then draws again, so the text metrics are right.
 - `scenes.js`: the shared primitives plus the `SCENES` definitions (frames and `draw()`).
+- `scenes/<id>.js` + `scenes/<id>.json`: a scene kept in its own file (the preferred way for new scenes). `gen.html` loads `scenes/<id>.js` when `scenes.js` does not define the id, and `build.py` reads `scenes/<id>.json` (`file`, `w`, `h`, `frames`, optional `durations`; an `entry` key holding the `gifs.js` item is allowed and ignored). Several scenes can then be added at once without editing the shared files. Name scene-local helpers with an `<id>_` prefix, because every scene file shares the page's global scope.
 - `build.py`: takes a headless Chrome screenshot of each frame, then assembles the GIF with Pillow (255 colours, no dither, loop).
 - `durations.json`: delay in ms for each frame, keyed by GIF filename.
 - `assets/modulabs-logo-red.png`: the logo pre-tinted red. CSS `mask-image` does not work on `file://`, so the page uses `<img>`.

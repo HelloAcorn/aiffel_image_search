@@ -1,0 +1,6 @@
+{"file": "confusion_matrix.gif", "w": 1200, "h": 680, "frames": 6,
+ "durations": [1800, 2000, 2000, 2000, 2000, 3000],
+ "entry": {"file": "confusion_matrix.gif", "frames": 6, "node": "6-4 고객 응대 에이전트",
+  "title": "혼동 행렬 (confusion matrix)",
+  "keywords": ["혼동 행렬", "혼동행렬", "confusion matrix", "오차 행렬", "분류 평가", "라우터 평가", "라우팅", "재현율", "recall", "정밀도", "precision", "정확도", "accuracy", "F1", "macro F1", "대각선", "오분류", "misclassification", "classification_report", "scikit-learn", "sklearn", "평가 지표", "evaluation", "metrics", "고객 응대 에이전트"],
+  "description": "혼동 행렬을 행과 열로 읽는 법"}}

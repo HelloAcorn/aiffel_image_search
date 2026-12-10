@@ -1,0 +1,39 @@
+{
+ "file": "rolling_deploy.gif",
+ "w": 1200,
+ "h": 720,
+ "frames": 8,
+ "durations": [
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  3000
+ ],
+ "entry": {
+  "file": "rolling_deploy.gif",
+  "frames": 8,
+  "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+  "title": "롤링 배포",
+  "keywords": [
+   "롤링 배포",
+   "롤링 업데이트",
+   "rolling",
+   "rolling update",
+   "rolling deployment",
+   "무중단 배포",
+   "zero-downtime deployment",
+   "배포 전략",
+   "로드밸런서",
+   "load balancer",
+   "한 대씩 교체",
+   "v1 v2",
+   "새 버전",
+   "점진 배포"
+  ],
+  "description": "서버를 한 대씩 바꾸는 배포 방식"
+ }
+}

@@ -41,10 +41,15 @@ svg{position:absolute;left:0;top:0;}
 <script>
 const [id, f] = (location.hash.slice(1)||'p1/0').split('/');
 // draw once so every glyph subset gets requested, wait for all fonts, then draw again with real metrics
-renderFrame(id, +f);
-const want = ['500 16px "Noto Sans KR"','700 16px "Noto Sans KR"','900 16px "Noto Sans KR"','800 16px "Archivo"','700 16px "Archivo"',
-  '500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'].map(x => document.fonts.load(x, document.getElementById('stage').textContent));
-Promise.all(want).then(() => document.fonts.ready).then(() => renderFrame(id, +f));
+function go() {
+  renderFrame(id, +f);
+  const want = ['500 16px "Noto Sans KR"','700 16px "Noto Sans KR"','900 16px "Noto Sans KR"','800 16px "Archivo"','700 16px "Archivo"',
+    '500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'].map(x => document.fonts.load(x, document.getElementById('stage').textContent));
+  Promise.all(want).then(() => document.fonts.ready).then(() => renderFrame(id, +f));
+}
+// a scene not defined in scenes.js lives in its own file: scenes/<id>.js
+if (SCENES[id]) go();
+else { const s = document.createElement('script'); s.src = `scenes/${id}.js`; s.onload = go; document.body.appendChild(s); }
 </script>
 </body>
 </html>

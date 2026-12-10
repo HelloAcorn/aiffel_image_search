@@ -1,0 +1,5 @@
+{"file": "request_timeout.gif", "w": 1200, "h": 700, "frames": 8,
+ "durations": [1800, 1500, 1500, 1500, 2200, 1500, 1800, 3000],
+ "entry": {"file": "request_timeout.gif", "frames": 8, "node": "7-3 Cloud Run에서 AI 서비스 운영하기", "title": "요청 타임아웃 (request timeout)",
+  "keywords": ["요청 타임아웃", "타임아웃", "request timeout", "timeout", "time out", "제한 시간", "연결 끊김", "504", "Gateway Timeout", "스트리밍", "streaming", "응답 지연", "LLM 응답 대기", "Cloud Run", "--timeout", "gcloud run services update", "잘린 답", "운영"],
+  "description": "제한 시간을 넘으면 끊기는 요청"}}

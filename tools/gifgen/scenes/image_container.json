@@ -1,0 +1,4 @@
+{"file": "image_vs_container.png", "w": 1200, "h": 740, "frames": 1,
+ "entry": {"file": "image_vs_container.png", "node": "7-6 Dockerfile로 실행 환경 정하기", "title": "이미지 vs 컨테이너",
+  "keywords": ["이미지", "컨테이너", "image", "container", "Docker", "도커", "docker run", "Dockerfile", "도커파일", "Docker 이미지", "컨테이너 이미지", "인스턴스", "instance", "리비전", "revision", "Cloud Run", "실행 환경", "프로세스", "설계도", "틀"],
+  "description": "이미지 하나와 컨테이너 여러 개"}}

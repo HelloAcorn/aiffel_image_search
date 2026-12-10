@@ -1,0 +1,4 @@
+{"file": "augmented_llm.png", "w": 1200, "h": 720, "frames": 1,
+ "entry": {"file": "augmented_llm.png", "node": "6-1 LangGraph", "title": "증강된 LLM (augmented LLM)",
+  "keywords": ["증강된 LLM", "augmented LLM", "증강 LLM", "LLM 증강", "augmentation", "검색", "retrieval", "RAG", "도구", "tools", "tool use", "도구 사용", "메모리", "memory", "에이전트 구성 요소", "에이전트 최소 단위", "building block", "Building Effective Agents", "Anthropic", "에이전트", "agent", "LangGraph"],
+  "description": "검색·도구·메모리를 붙인 LLM 구조"}}

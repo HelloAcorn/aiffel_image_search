@@ -1,0 +1,5 @@
+{"file": "github_actions_workflow.gif", "w": 1200, "h": 720, "frames": 9,
+ "durations": [2200, 2400, 2400, 2200, 1900, 1900, 2400, 2200, 3500],
+ "entry": {"file": "github_actions_workflow.gif", "frames": 9, "node": "7-4 GitHub Actions로 자동 배포하기", "title": "GitHub Actions 워크플로",
+  "keywords": ["GitHub Actions", "깃허브 액션", "워크플로", "workflow", "yml", "yaml", "deploy.yml", ".github/workflows", "on: push", "트리거", "trigger", "jobs", "job", "runs-on", "ubuntu-latest", "러너", "runner", "steps", "step", "uses", "run", "actions/checkout", "checkout", "setup-python", "pytest", "CI/CD", "CI", "CD", "자동 배포"],
+  "description": "yml 한 줄이 러너에서 하는 일"}}

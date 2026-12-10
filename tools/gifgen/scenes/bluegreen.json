@@ -1,0 +1,37 @@
+{
+ "file": "bluegreen_deploy.gif",
+ "w": 1200,
+ "h": 720,
+ "frames": 7,
+ "durations": [
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  1500,
+  3000
+ ],
+ "entry": {
+  "file": "bluegreen_deploy.gif",
+  "frames": 7,
+  "node": "7-8 로드밸런서로 무중단 배포 구성하기",
+  "title": "블루그린 배포",
+  "keywords": [
+   "블루그린 배포",
+   "블루그린",
+   "blue-green",
+   "blue green deployment",
+   "무중단 배포",
+   "zero-downtime deployment",
+   "배포 전략",
+   "롤백",
+   "rollback",
+   "트래픽 전환",
+   "Nginx upstream",
+   "로드밸런서",
+   "load balancer"
+  ],
+  "description": "두 벌을 두고 한 번에 바꾸는 배포"
+ }
+}

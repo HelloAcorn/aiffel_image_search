@@ -1,0 +1,5 @@
+{"file": "load_balancer.gif", "w": 1200, "h": 680, "frames": 8,
+ "durations": [2200, 1800, 1600, 1600, 2200, 2200, 2000, 3500],
+ "entry": {"file": "load_balancer.gif", "frames": 8, "node": "7-8 로드밸런서로 무중단 배포 구성하기", "title": "로드밸런서 (load balancer)",
+  "keywords": ["로드밸런서", "로드 밸런서", "load balancer", "LB", "로드밸런싱", "load balancing", "부하 분산", "트래픽 분산", "라운드 로빈", "round robin", "서버 여러 대", "스케일 아웃", "scale out", "수평 확장", "리버스 프록시", "reverse proxy", "요청 분배", "무중단 배포", "고가용성"],
+  "description": "요청을 서버 여러 대에 나누는 흐름"}}

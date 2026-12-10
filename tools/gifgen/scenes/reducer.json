@@ -1,0 +1,5 @@
+{"file": "reducer_merge.gif", "w": 1200, "h": 784, "frames": 7,
+ "durations": [1800, 1600, 1800, 2200, 2200, 1800, 3400],
+ "entry": {"file": "reducer_merge.gif", "frames": 7, "node": "6-1 LangGraph", "title": "리듀서 (reducer)",
+  "keywords": ["리듀서", "reducer", "Annotated", "operator.add", "병합", "merge", "State 병합", "상태 병합", "InvalidUpdateError", "슈퍼스텝", "super-step", "스텝", "병렬 실행", "병렬화", "parallelization", "팬아웃", "fan-out", "팬인", "fan-in", "덮어쓰기", "overwrite", "add_messages", "MessagesState", "LangGraph", "랭그래프", "State"],
+  "description": "같은 키 동시 쓰기와 리듀서 병합"}}

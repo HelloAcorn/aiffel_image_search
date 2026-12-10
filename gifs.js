@@ -6,8 +6,8 @@ window.GIFS = [
     "frames": 6,
     "node": ["6-1 LangGraph", "6-2 뉴스레터 에이전트"],
     "title": "프롬프트 체이닝",
-    "keywords": ["프롬프트 체이닝", "체이닝", "체인", "prompt chaining", "chaining", "chain", "순차", "단계", "직렬", "LLM 호출", "LangGraph", "워크플로"],
-    "description": "LLM 호출을 순서대로 잇는 흐름"
+    "keywords": ["프롬프트 체이닝", "체이닝", "체인", "prompt chaining", "chaining", "chain", "순차", "단계", "직렬", "LLM 호출", "LangGraph", "워크플로", "과제 분해", "작업 분해", "decomposition", "3단계", "단계별", "앞 단계 결과", "누락", "흔들림"],
+    "description": "큰 과제를 단계로 쪼개 잇는 흐름"
   },
   {
     "file": "pattern2_min.gif",
@@ -102,13 +102,6 @@ window.GIFS = [
     "title": "리듀서 (reducer)",
     "keywords": ["리듀서", "reducer", "Annotated", "operator.add", "병합", "merge", "State 병합", "상태 병합", "덮어쓰기", "덮어씌워짐", "overwrite", "슈퍼스텝", "super-step", "스텝", "병렬 실행", "병렬화", "parallelization", "팬아웃", "fan-out", "팬인", "fan-in", "덮어쓰기", "overwrite", "add_messages", "MessagesState", "LangGraph", "랭그래프", "State"],
     "description": "같은 키 동시 쓰기와 리듀서 병합"
-  },
-  {
-    "file": "augmented_llm.png",
-    "node": "6-1 LangGraph",
-    "title": "증강된 LLM (augmented LLM)",
-    "keywords": ["증강된 LLM", "augmented LLM", "증강 LLM", "LLM 증강", "augmentation", "검색", "retrieval", "RAG", "도구", "tools", "tool use", "도구 사용", "메모리", "memory", "에이전트 구성 요소", "에이전트 최소 단위", "building block", "Building Effective Agents", "Anthropic", "에이전트", "agent", "LangGraph"],
-    "description": "검색·도구·메모리를 붙인 LLM 구조"
   },
   {
     "file": "tool_calling.gif",

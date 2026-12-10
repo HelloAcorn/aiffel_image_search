@@ -121,27 +121,41 @@ const SCENES = {};
 /* ---------- 프롬프트 체이닝 ---------- */
 SCENES.p1 = {
   file:'pattern1_min.gif', w:1200, h:600, eb:'AIFFEL · 6-1 LangGraph',
-  title:'<b>프롬프트 체이닝</b>', legend:[['llm','LLM 호출']],
+  title:'<b>프롬프트 체이닝</b> · 큰 과제를 3단계로 쪼개 순서대로', legend:[['llm','LLM 호출']],
+  // story: one big task in a single call → split into 3 steps → each step's result flows into the next
   frames:[
-    { one:1, n:'1/6', cap:'한 번에 시키면 → <span class="k">누락 · 흔들림</span>' },
-    { e:['idle','idle','idle','idle'], s:['n','n','n'], b:[[0],[0],[0]], n:'2/6', cap:'하나씩 나눠서 순서대로' },
-    { e:['hot','idle','idle','idle'], s:['act','n','n'], b:[[4,'run'],[0],[0]], n:'3/6', cap:'목표1에만 집중' },
-    { e:['on','hot','idle','idle'], s:['n','act','n'], b:[[8,'done'],[4,'run'],[0]], n:'4/6', cap:'목표1 결과 → 목표2' },
-    { e:['on','on','hot','idle'], s:['n','n','act'], b:[[8,'done'],[8,'done'],[4,'run']], n:'5/6', cap:'목표2 결과 → 목표3' },
-    { e:['on','on','on','on'], s:['n','n','n'], b:[[8,'done'],[8,'done'],[8,'done']], out:'done', n:'끝', cap:'한 번에 하나씩 → <span class="k">누락 없이</span>' },
+    { one:1, n:'1/6', cap:'큰 과제를 LLM 한 번에 통째로 맡기면 → <span class="k">누락 · 흔들림</span>' },
+    { split:1, e:['idle','idle','idle','idle'], s:['ghost','ghost','ghost'], b:[[0],[0],[0]], n:'2/6', cap:'그 큰 과제를 <span class="k">3단계</span>로 쪼갠다' },
+    { e:['hot','idle','idle','idle'], s:['act','n','n'], b:[[4,'run'],[0],[0]], n:'3/6', cap:'1단계는 핵심 정리에만 <span class="k">집중</span>한다' },
+    { e:['on','hot','idle','idle'], s:['n','act','n'], b:[[8,'done'],[4,'run'],[0]], lab:1, n:'4/6', cap:'1단계 결과가 그대로 <span class="k">2단계의 입력</span>이 된다' },
+    { e:['on','on','hot','idle'], s:['n','n','act'], b:[[8,'done'],[8,'done'],[4,'run']], lab:2, n:'5/6', cap:'2단계 초안을 받아 3단계가 검토·수정한다' },
+    { e:['on','on','on','on'], s:['n','n','n'], b:[[8,'done'],[8,'done'],[8,'done']], out:'done', lab:2, end:1, n:'끝', cap:'큰 과제를 3단계로 쪼개 <span class="k">순서대로</span> → 빠짐없고 안정적' },
   ],
   draw(F) {
-    const Y = 300; let s = '';
-    const In = { x:80, y:Y - 28, w:120, h:56, t:'In', fs:20 }, Out = { x:1000, y:Y - 28, w:120, h:56, t:'Out', fs:20, st:F.out };
+    const Y = 340; let s = '';
+    const In = { x:60, y:Y - 38, w:140, h:76, t:'In', sub:'회의록', fs:20 }, Out = { x:1000, y:Y - 38, w:150, h:76, t:'Out', sub:'공지 메일', fs:20, st:F.out };
+    const task = '큰 과제: 회의록으로 공지 메일 쓰기';
     if (F.one) {
-      s += edges([{ p:[[200,Y],[380,Y]], st:'on' }, { p:[[820,Y],[1000,Y]], st:'on' }]);
-      s += node({ x:380, y:Y - 100, w:440, h:200, kind:'llm', t:'LLM 1회 호출', fs:24, lines:['목표1','목표2','목표3'] });
-      return s + node(In) + node(Out) + badge(1060, Y + 58, '누락', 'warn', 'middle', 15);
+      s += edges([{ p:[[200,Y],[360,Y]], st:'on' }, { p:[[840,Y],[1000,Y]], st:'on' }]);
+      s += node({ x:360, y:Y - 110, w:480, h:220, kind:'llm', t:'LLM 1회 호출', fs:24, lines:['"회의록 정리하고, 메일 쓰고,', '검토까지 한 번에 다 해줘"'] });
+      s += node(In) + node(Out);
+      s += badge(1075, Y + 64, '빠진 내용', 'warn', 'middle', 14) + badge(1075, Y + 98, '매번 다른 결과', 'warn', 'middle', 14);
+      return s;
     }
-    const xs = [285, 525, 765];
-    s += edges([[200,285],[437,525],[677,765],[917,1000]].map((q, i) => ({ p:[[q[0],Y],[q[1],Y]], st:F.e[i] })));
-    xs.forEach((x, i) => s += node({ x, y:Y - 40, w:152, h:80, kind:'llm', t:'목표' + (i + 1), fs:20, st:F.s[i], bar:{ n:8, k:F.b[i][0], mode:F.b[i][1] } }));
-    return s + node(In) + node(Out);
+    // the big task stays on top; dashed lines show it was split into the three steps
+    const xs = [280, 515, 750], W = 170, steps = [['1단계', '핵심 정리'], ['2단계', '초안 작성'], ['3단계', '검토 · 수정']];
+    s += node({ x:280, y:150, w:640, h:58, t:task, fs:18, st:F.split ? 'act' : 'n', ph:F.split ? 0 : 1 });
+    s += edges(xs.map(x => ({ p:[[x + W / 2, 208], [x + W / 2, Y - 46]], st:F.split ? 'hot' : 'dim', dash:1 })));
+    const io = [[200, 280], [450, 515], [685, 750], [920, 1000]];
+    const labs = ['', '정리본', '초안', ''];
+    s += edges(io.map((q, i) => ({ p:[[q[0], Y], [q[1], Y]], st:F.e[i], lab:F.lab >= i && labs[i] ? { t:labs[i], x:(q[0] + q[1]) / 2, y:Y - 12 } : undefined })));
+    xs.forEach((x, i) => {
+      s += node({ x, y:Y - 44, w:W, h:88, kind:'llm', t:steps[i][0], fs:20, st:F.s[i], bar:{ n:8, k:F.b[i][0], mode:F.b[i][1] } });
+      s += txt(x + W / 2, Y + 72, steps[i][1], { size:16, weight:700, fill:F.s[i] === 'act' ? C.red : C.ink2 });
+    });
+    s += node(In) + node(Out);
+    if (F.end) s += txt(600, Y + 120, '한 단계에 한 가지 일 · 앞 단계 결과를 다음 단계가 이어받음', { size:16, weight:500, fill:C.ink2 });
+    return s;
   },
 };
 

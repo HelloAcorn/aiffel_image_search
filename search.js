@@ -28,7 +28,7 @@ function scoreItem(item, terms) {
   const title = norm(item.title);
   const desc = norm(item.description);
   const file = norm(item.file);
-  const node = norm(item.node || "");
+  const nodes = [].concat(item.node || []).map(norm); // 노드는 하나(문자열) 또는 여러 개(배열)
   const kws = item.keywords.map(norm);
   let total = 0;
 
@@ -49,7 +49,7 @@ function scoreItem(item, terms) {
       best = Math.max(best, s);
     });
 
-    if (node && (node.includes(t) || t.includes(node))) best = Math.max(best, 4);
+    if (nodes.some((n) => n.includes(t) || t.includes(n))) best = Math.max(best, 4);
     if (desc.includes(t)) best = Math.max(best, 2);
     if (file.includes(t)) best = Math.max(best, 2);
     total += best;
@@ -66,18 +66,22 @@ function render(list) {
     card.innerHTML = `
       <a class="img" href="${src}" title="눌러서 한 장씩 보기"><img loading="lazy" alt=""><span class="hint"></span></a>
       <div class="body">
-        <span class="node"></span>
+        <div class="nodes"></div>
         <h2></h2>
         <p></p>
         <div class="meta"><a download>다운로드</a></div>
       </div>`;
     card.querySelector("img").src = src;
     card.querySelector("img").alt = item.title;
-    const node = card.querySelector(".node");
-    if (item.node) {
-      node.textContent = "노드 " + item.node;
-      node.onclick = () => { $q.value = item.node; update(); };
-    } else node.remove();
+    const nodes = card.querySelector(".nodes");
+    for (const n of [].concat(item.node || [])) {
+      const chip = document.createElement("span");
+      chip.className = "node";
+      chip.textContent = "노드 " + n;
+      chip.onclick = () => { $q.value = n; update(); };
+      nodes.appendChild(chip);
+    }
+    if (!nodes.children.length) nodes.remove();
     card.querySelector("h2").textContent = item.title;
     card.querySelector("p").textContent = item.description;
     card.querySelector("a[download]").href = src;

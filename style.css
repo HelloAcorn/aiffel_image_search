@@ -72,12 +72,11 @@ main {
 .card .body { padding: 14px 16px 14px; display: flex; flex-direction: column; flex: 1; }
 .card h2 { font-size: 17px; font-weight: 700; margin: 0 0 4px; letter-spacing: -.01em; }
 .card p { font-size: 14px; margin: 0; color: var(--ink2); line-height: 1.5; }
+.nodes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .node {
-  align-self: flex-start;
   font: 700 11.5px var(--mono);
   letter-spacing: .04em;
   padding: 3px 9px;
-  margin-bottom: 8px;
   color: var(--red);
   background: var(--pink);
   border: 1px solid var(--pink-bd);

@@ -30,7 +30,12 @@ const seen = new Set();
 for (const [i, g] of GIFS.entries()) {
   const at = `#${i} (${g.file ?? "?"})`;
   // node는 선택: 특정 AIFFEL 노드에 속하지 않는 자료는 빼도 된다 (카드에 노드 칩이 안 보임)
-  if (g.node !== undefined && (typeof g.node !== "string" || !g.node.trim())) errors.push(`${at}: 'node'를 쓰려면 빈 값이 아니어야 합니다 (없으면 필드를 빼세요)`);
+  // 여러 노드에 쓰이는 자료는 문자열 배열로 적는다 (노드마다 칩이 하나씩 보임)
+  if (g.node !== undefined) {
+    const list = Array.isArray(g.node) ? g.node : [g.node];
+    if (!list.length || list.some((n) => typeof n !== "string" || !n.trim()))
+      errors.push(`${at}: 'node'는 빈 값이 아닌 문자열 또는 문자열 배열이어야 합니다 (없으면 필드를 빼세요)`);
+  }
   for (const k of ["file", "title", "description"]) {
     if (typeof g[k] !== "string" || !g[k].trim()) errors.push(`${at}: '${k}' 값이 비어 있습니다`);
   }

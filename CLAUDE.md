@@ -7,6 +7,7 @@ A static site for finding the animated GIFs used in the AIFFEL LangGraph study n
 - `gifs.js`: the `window.GIFS` array, one entry per GIF (`file`, `frames`, `node`, `title`, `keywords`, `description`).
   - `frames` is the GIF's frame count. Clicking a card opens the frame viewer, which steps through `frames/<file stem>/01.png` … `NN.png` (click the image or press → for the next frame). Leave `frames` out for a still image (PNG); the viewer then shows the file itself.
   - `node` is the AIFFEL node the GIF is used in. It is shown on the card. It is optional: leave it out for material that belongs to no particular node.
+    - If the GIF is used in several nodes, give an array of strings (`["6-1 LangGraph", "6-4 고객 응대 에이전트"]`). Each node gets its own chip.
   - `keywords` and `file` are used only for search and never appear on screen.
 - `gifs/`: the GIF files themselves (and still PNGs).
 - `frames/`: full-quality PNG frames for the viewer, one folder per GIF. `build.py` writes them; do not hand-edit.
